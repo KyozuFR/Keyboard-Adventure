@@ -12,7 +12,7 @@ public class ConcreteEnemy extends Entity implements Enemy {
 
     // Constructors :
     public ConcreteEnemy(){
-        super(1, 1);
+        super(2, 1);
     }
 
     public ConcreteEnemy(int HP, String word,int damage){

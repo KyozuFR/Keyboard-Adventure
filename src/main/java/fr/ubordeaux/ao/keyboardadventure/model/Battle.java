@@ -14,12 +14,14 @@ public class Battle {
     private List<Enemy> projectlist = new ArrayList<Enemy>();
     private long clock;
     private long prevDateTime;
+    private boolean action;
 
     // Constructor :
     public Battle(List<Enemy> enemies) {
         this.enemies = enemies;
         this.clock = 0;
         this.prevDateTime = System.currentTimeMillis();
+        this.action = false;
     }
 
     // Methods :
@@ -29,7 +31,13 @@ public class Battle {
         while(!isOver()) {
             processClock();
         }
-        System.out.println("Fini !");
+        while(action) {
+            try {
+                wait();
+            } catch (Exception e) {
+                // System.out.println(e.getMessage());
+            }
+        }
     }
 
     public void start() {
@@ -37,6 +45,10 @@ public class Battle {
         for(Enemy enemy : enemies) {
             enemy.reset();
         }
+    }
+
+    public void setAction(boolean action) {
+        this.action = action;
     }
 
     public boolean isOver() {
@@ -67,10 +79,9 @@ public class Battle {
     }
 
     public void playerSubmit() {
+        action = true;
         System.out.println("Begin submit");
-
         String word = player.submitWord();
-
         for(int i = 0; i < enemies.size(); i++) {
 
             Enemy enemy = enemies.get(i);
@@ -81,9 +92,13 @@ public class Battle {
                 if(!enemy.isAlive()) {
                     Model.notifyEnemyDeathObservers(i);
                 }
+                else {
+                    Model.notifyEnemyHitObservers(i, enemy.getHealth(), enemy.getWord());
+                }
             }
         }
-
+        action = false;
+        notifyAll();
         System.out.println("End submit");
     }
 

@@ -4,20 +4,18 @@ import fr.ubordeaux.ao.mazing.view.Orientation;
 import fr.ubordeaux.ao.mazing.view.entity.AnimatedEntity;
 import fr.ubordeaux.ao.mazing.view.sprite.AnimatedSprites;
 
-public class PlayerEntity extends AnimatedEntity {
-
-    // Properties :
+public class PlayerEntity extends GameEntity {
 
     // Constructors :
     public PlayerEntity() {
-        this(10, 4, 0);
+        this(50, 10, 4, 0);
     }
 
-    public PlayerEntity(int xPosition, int yPosition, int zPosition) {
-        super(AnimatedSprites.CRUSADER_IDLE, Orientation.NORTH, xPosition, yPosition, zPosition);
+    public PlayerEntity(int health, int xPosition, int yPosition, int zPosition) {
+        super(AnimatedSprites.CRUSADER_IDLE, health, xPosition, yPosition, zPosition);
+        setOrientation(Orientation.NORTH);
+        updateWord("");
     }
-
-
 
     // Methods :
     public void setIdleAnimation() {

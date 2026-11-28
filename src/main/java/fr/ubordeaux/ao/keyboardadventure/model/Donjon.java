@@ -33,11 +33,11 @@ public class Donjon {
             for(Enemy enemy : battle.getEnemies()) {
                 labels.add(enemy.getWord());
             }
-
-            Model.notifyStartBattleObservers(battle.countEnemy(), labels);
+            Model.notifyStartBattleObservers(labels);
             battle.run(player);
             nextBattle();
         }
+        Model.notifyEndDonjonObservers();
     }
 
     public boolean isOver() {

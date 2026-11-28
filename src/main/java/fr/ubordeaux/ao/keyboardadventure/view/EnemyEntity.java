@@ -1,20 +1,22 @@
 package fr.ubordeaux.ao.keyboardadventure.view;
 
 import fr.ubordeaux.ao.mazing.view.Orientation;
+import fr.ubordeaux.ao.mazing.view.Point;
 import fr.ubordeaux.ao.mazing.view.entity.AnimatedEntity;
+import fr.ubordeaux.ao.mazing.view.sprite.AnimatedOrientedSprite;
 import fr.ubordeaux.ao.mazing.view.sprite.AnimatedSprites;
 
-public class EnemyEntity extends AnimatedEntity {
+import java.awt.*;
 
-    // Properties :
-    private String word;
+public class EnemyEntity extends GameEntity {
 
     // Constructors :
-    public EnemyEntity() {
-        this(4, 5, 0);
+    public EnemyEntity(int health) {
+        super(AnimatedSprites.SPIDER_WALK, health, 4, 5, 0);
     }
-    public EnemyEntity(int xPosition, int yPosition, int zPosition) {
-        super(AnimatedSprites.SPIDER_WALK, Orientation.SOUTH, xPosition, yPosition, zPosition);
+
+    public EnemyEntity(int health, int xPosition, int yPosition, int zPosition) {
+        super(AnimatedSprites.SPIDER_WALK, health, xPosition, yPosition, zPosition);
     }
 
     // Methods :

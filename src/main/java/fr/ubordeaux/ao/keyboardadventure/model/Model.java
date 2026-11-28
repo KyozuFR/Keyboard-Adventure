@@ -72,9 +72,15 @@ public class Model implements Subject {
         observers.remove(o);
     }
 
-    public static void notifyStartBattleObservers(int n, List<String> labels) {
+    public static void notifyStartBattleObservers(List<String> labels) {
         for(Observer o : observers) {
-            o.updateStartBattle(n, labels);
+            o.updateStartBattle(labels);
+        }
+    }
+
+    public static void notifyEndDonjonObservers() {
+        for(Observer o : observers) {
+            o.updateEndDonjon();
         }
     }
 
@@ -87,6 +93,12 @@ public class Model implements Subject {
     public static void notifyEnemyDeathObservers(int index) {
         for(Observer o : observers) {
             o.updateEnemyDeath(index);
+        }
+    }
+
+    public static void notifyEnemyHitObservers(int i, int newHealth, String newWord) {
+        for(Observer o : observers) {
+            o.updateEnemyHit(i, newHealth, newWord);
         }
     }
 
