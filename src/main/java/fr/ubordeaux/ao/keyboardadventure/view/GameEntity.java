@@ -63,7 +63,7 @@ public class GameEntity extends AnimatedEntity {
     }
 
     public double getHealthPart() {
-        return (double)maxHealth / (double)health;
+        return (double)health / (double)maxHealth;
     }
 
     public void updateHealth(int health) {

@@ -32,11 +32,7 @@ public class Battle {
             processClock();
         }
         while(action) {
-            try {
-                wait();
-            } catch (Exception e) {
-                // System.out.println(e.getMessage());
-            }
+            System.out.println("action");
         }
     }
 
@@ -98,7 +94,6 @@ public class Battle {
             }
         }
         action = false;
-        notifyAll();
         System.out.println("End submit");
     }
 
