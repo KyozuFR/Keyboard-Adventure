@@ -10,6 +10,9 @@ import java.awt.*;
 
 public class EnemyEntity extends GameEntity {
 
+    // Constants :
+    private final int HEALTHBAR_Y = -100;
+
     // Constructors :
     public EnemyEntity(int health) {
         super(AnimatedSprites.SPIDER_WALK, health, 4, 5, 0);
@@ -20,6 +23,10 @@ public class EnemyEntity extends GameEntity {
     }
 
     // Methods :
+    public int getHealthbarY() {
+        return HEALTHBAR_Y;
+    }
+
     public void setAttackAnimation() {
         setSprite(AnimatedSprites.SPIDER_ATTACK);
     }

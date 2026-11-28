@@ -84,9 +84,9 @@ public class Model implements Subject {
         }
     }
 
-    public static void notifyEnemyAttackObservers(int index) {
+    public static void notifyEnemyAttackObservers(int index, int newHealth) {
         for(Observer o : observers) {
-            o.updateEnemyAttack(index);
+            o.updateEnemyAttack(index, newHealth);
         }
     }
 

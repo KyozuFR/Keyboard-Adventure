@@ -69,7 +69,7 @@ public class Battle {
             Enemy enemy = enemies.get(i);
             if(enemy.isAlive()) {
                 enemy.attack(player);
-                Model.notifyEnemyAttackObservers(i);
+                Model.notifyEnemyAttackObservers(i, player.getHealth());
             }
         }
     }

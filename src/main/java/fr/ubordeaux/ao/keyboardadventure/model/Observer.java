@@ -11,7 +11,7 @@ public interface Observer {
 
     void updateEnemyDeath(int index);
 
-    void updateEnemyAttack(int index);
+    void updateEnemyAttack(int index, int newHealth);
 
     void updateEnemyHit(int index, int newHealth, String newWord);
 

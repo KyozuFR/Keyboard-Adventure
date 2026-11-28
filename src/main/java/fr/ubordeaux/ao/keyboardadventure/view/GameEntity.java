@@ -13,14 +13,13 @@ public class GameEntity extends AnimatedEntity {
     private static final Color LABEL_FOREGROUND = Color.WHITE;
     // private static final Color LABEL_BACKGROUND = Color.WHITE;
 
-    private static final int LABEL_X = 15;
-    private static final int LABEL_Y = 10;
+    protected int LABEL_X = 60;
+    protected int LABEL_Y = 20;
 
     private static final Color HEALTHBAR_FOREGROUND = Color.GREEN;
     private static final Color HEALTHBAR_BACKGROUND = Color.RED;
 
-    private static final int HEALTHBAR_X = 85;
-    private static final int HEALTHBAR_Y = -100;
+    protected int HEALTHBAR_X = 90;
     private static final int HEALTHBAR_W = 70;
     private static final int HEALTHBAR_H = 15;
 
@@ -48,14 +47,18 @@ public class GameEntity extends AnimatedEntity {
 
         // Healthbar
         g.setColor(HEALTHBAR_BACKGROUND);
-        g.fillRect(screenX + HEALTHBAR_X, screenY + HEALTHBAR_Y, HEALTHBAR_W, HEALTHBAR_H);
+        g.fillRect(screenX + HEALTHBAR_X, screenY + getHealthbarY(), HEALTHBAR_W, HEALTHBAR_H);
         g.setColor(HEALTHBAR_FOREGROUND);
-        g.fillRect(screenX + HEALTHBAR_X, screenY + HEALTHBAR_Y, (int)((double)HEALTHBAR_W * getHealthPart()), HEALTHBAR_H);
+        g.fillRect(screenX + HEALTHBAR_X, screenY + getHealthbarY(), (int)((double)HEALTHBAR_W * getHealthPart()), HEALTHBAR_H);
 
         // Label
         g.setFont(new Font("Calibri", Font.BOLD, 25));
         g.setColor(LABEL_FOREGROUND);
         g.drawString(word, screenX + LABEL_X, screenY + LABEL_Y);
+    }
+
+    public int getHealthbarY() {
+        return 0;
     }
 
     public void updateWord(String word) {

@@ -4,7 +4,12 @@ import fr.ubordeaux.ao.mazing.view.Orientation;
 import fr.ubordeaux.ao.mazing.view.entity.AnimatedEntity;
 import fr.ubordeaux.ao.mazing.view.sprite.AnimatedSprites;
 
+import java.awt.*;
+
 public class PlayerEntity extends GameEntity {
+
+    // Constants :
+    private final int HEALTHBAR_Y = -175;
 
     // Constructors :
     public PlayerEntity() {
@@ -18,6 +23,10 @@ public class PlayerEntity extends GameEntity {
     }
 
     // Methods :
+    public int getHealthbarY() {
+        return HEALTHBAR_Y;
+    }
+
     public void setIdleAnimation() {
         setSprite(AnimatedSprites.CRUSADER_IDLE);
     }

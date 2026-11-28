@@ -108,7 +108,6 @@ public class GameView extends View implements Observer {
         }
     }
 
-
     @Override
     public void updateStartBattle(List<String> words) {
         cleanEntity();
@@ -137,16 +136,24 @@ public class GameView extends View implements Observer {
     @Override
     public void updateEndDonjon() {
         JPanel panel = getPanel();
+
+        // Label
         Label label = new Label("Donjon terminé !", 50);
         label.setBounds(400, 200, 500, 100);
         panel.add(label);
+
+        // Bouton return to hub:
+        JButton button = new JButton("Retour au hub");
+        button.setBounds(400, 250, 250, 200);
+        panel.add(button);
     }
 
     @Override
-    public void updateEnemyAttack(int index) {
+    public void updateEnemyAttack(int index, int newHealth) {
         EnemyEntity entity = enemies.get(index);
         entity.setAttackAnimation();
         player.setHitAnimation();
+        player.updateHealth(newHealth);
         sleep(500);
         entity.setWalkAnimation();
         player.setIdleAnimation();
@@ -162,5 +169,6 @@ public class GameView extends View implements Observer {
     @Override
     public void updateWord(String word) {
         currentWordLabel.setText(word);
+        player.updateWord(word);
     }
 }
