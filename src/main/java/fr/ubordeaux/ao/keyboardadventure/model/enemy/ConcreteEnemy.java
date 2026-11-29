@@ -40,7 +40,11 @@ public class ConcreteEnemy extends Entity implements Enemy {
                 throw new UncheckedIOException(e);
             }
         }
-        this.word = lignes.get((int)(Math.random()*(lignes.size()))).toLowerCase();
+        String tmp = lignes.get((int)(Math.random()*(lignes.size())));
+        while(tmp.length()>10){
+            tmp = lignes.get((int)(Math.random()*(lignes.size())));
+        }
+        this.word = tmp.toLowerCase();
     }
     @Override
     public String getWord() {

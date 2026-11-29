@@ -52,9 +52,11 @@ public class GameEntity extends AnimatedEntity {
         g.fillRect(screenX + HEALTHBAR_X, screenY + getHealthbarY(), (int)((double)HEALTHBAR_W * getHealthPart()), HEALTHBAR_H);
 
         // Label
+        int x = screenX + LABEL_X;
+        int y = screenY + LABEL_Y;
         g.setFont(new Font("Calibri", Font.BOLD, 25));
         g.setColor(LABEL_FOREGROUND);
-        g.drawString(word, screenX + LABEL_X, screenY + LABEL_Y);
+        g.drawString(word,x,y );
     }
 
     public int getHealthbarY() {
