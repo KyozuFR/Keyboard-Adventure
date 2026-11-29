@@ -89,6 +89,7 @@ public class Battle {
                     Model.notifyEnemyDeathObservers(i);
                 }
                 else {
+                    enemy.generateWord();
                     Model.notifyEnemyHitObservers(i, ((Entity) enemy).getHealth(), enemy.getWord());
                 }
             }

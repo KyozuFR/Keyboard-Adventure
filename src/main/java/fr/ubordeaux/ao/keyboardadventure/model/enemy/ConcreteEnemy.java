@@ -22,27 +22,29 @@ public class ConcreteEnemy extends Entity implements Enemy {
     // Constructors :
     public ConcreteEnemy(){
         super(2, 1);
+        generateWord();
+
     }
 
     public ConcreteEnemy(int HP,int damage){
         super(HP, damage);
-        this.word = "caca"; //generateWord();
+        generateWord();
     }
 
     // Methods :
     //get random word from json
-    private String generateWord(){
+    public void generateWord(){
         if(lignes == null){
-            try{lignes = Files.readAllLines(Path.of("dictionary.txt"), StandardCharsets.UTF_8);
+            try{lignes = Files.readAllLines(Path.of("lib/dictionary.txt"), StandardCharsets.UTF_8);
             }catch(IOException e){
                 throw new UncheckedIOException(e);
             }
         }
-            return lignes.get((int)(Math.random()*(lignes.size())));
+        this.word = lignes.get((int)(Math.random()*(lignes.size()))).toLowerCase();
     }
     @Override
     public String getWord() {
-        return word;
+        return this.word;
     }
 
     @Override
