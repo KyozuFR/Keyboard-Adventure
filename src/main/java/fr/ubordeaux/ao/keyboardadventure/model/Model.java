@@ -3,6 +3,7 @@ package fr.ubordeaux.ao.keyboardadventure.model;
 import fr.ubordeaux.ao.keyboardadventure.model.enemy.ConcreteEnemy;
 import fr.ubordeaux.ao.keyboardadventure.model.enemy.Enemy;
 import fr.ubordeaux.ao.keyboardadventure.model.enemy.EnemyBuilder;
+import fr.ubordeaux.ao.keyboardadventure.view.EnemyInfo;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -76,9 +77,9 @@ public class Model implements Subject {
         observers.remove(o);
     }
 
-    public static void notifyStartBattleObservers(List<Integer> healthList, List<String> labels) {
+    public static void notifyStartBattleObservers(List<EnemyInfo> enemyInfos) {
         for(Observer o : observers) {
-            o.updateStartBattle(healthList, labels);
+            o.updateStartBattle(enemyInfos);
         }
     }
 

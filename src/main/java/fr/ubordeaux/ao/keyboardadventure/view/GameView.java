@@ -13,6 +13,8 @@ import fr.ubordeaux.ao.mazing.view.sprite.IsometricSprites;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
@@ -30,7 +32,7 @@ public class GameView extends View implements Observer {
     // Properties :
     private final Scene scene;
     private PlayerEntity player;
-    private List<EnemyEntity> enemies;
+    private final List<EnemyEntity> enemies;
 
     // Constructors :
     public GameView() {
@@ -86,11 +88,12 @@ public class GameView extends View implements Observer {
         enemies.clear();
     }
 
-    private void addEnemies(List<Integer> healthList, List<String> words) {
-        for(int i = 0; i < words.size(); i++) {
+    private void addEnemies(List<EnemyInfo> enemyInfos) {
+        for(int i = 0; i < enemyInfos.size(); i++) {
 
-            EnemyEntity entity = new EnemyEntity(healthList.get(i), 4+i, 12, 0);
-            entity.updateWord(words.get(i));
+            EnemyInfo info = enemyInfos.get(i);
+            EnemyEntity entity = new EnemyEntity(info.getHealth(), 4+i, 12, 0);
+            entity.updateWord(info.getWord());
 
             scene.addRenderable(entity);
             enemies.add(entity);
@@ -103,9 +106,9 @@ public class GameView extends View implements Observer {
     }
 
     @Override
-    public void updateStartBattle(List<Integer> healthList, List<String> words) {
+    public void updateStartBattle(List<EnemyInfo> enemyInfos) {
         cleanEntity();
-        addEnemies(healthList, words);
+        addEnemies(enemyInfos);
     }
 
     @Override
@@ -136,7 +139,7 @@ public class GameView extends View implements Observer {
     @Override
     public void updateEndDonjon() {
 
-        // Remove old entity
+        // Remove old entities
         scene.removeRenderable(this.player);
         cleanEntity();
 

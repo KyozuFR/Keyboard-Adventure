@@ -1,6 +1,7 @@
 package fr.ubordeaux.ao.keyboardadventure.model;
 
 import fr.ubordeaux.ao.keyboardadventure.model.enemy.Enemy;
+import fr.ubordeaux.ao.keyboardadventure.view.EnemyInfo;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,14 +31,12 @@ public class Donjon {
         while (!isOver()) {
             Battle battle = getCurrentBattle();
 
-            List<Integer> healthList = new ArrayList<>();
-            List<String> labels = new ArrayList<>();
+            List<EnemyInfo> enemyInfos = new ArrayList<>();
             for(Enemy enemy : battle.getEnemies()) {
-                healthList.add(((Entity)enemy).getHealth());
-                labels.add(enemy.getWord());
+                enemyInfos.add(new EnemyInfo(((Entity)enemy).getHealth(), enemy.getWord(), 1));
             }
+            Model.notifyStartBattleObservers(enemyInfos);
 
-            Model.notifyStartBattleObservers(healthList, labels);
             battle.run(player);
             nextBattle();
         }

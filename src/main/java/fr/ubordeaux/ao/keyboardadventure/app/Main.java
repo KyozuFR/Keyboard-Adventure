@@ -9,6 +9,8 @@ import fr.ubordeaux.ao.keyboardadventure.model.enemy.EnemyBuilder;
 import javax.swing.SwingUtilities;
 
 
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.util.Arrays;
 import java.util.List;
 

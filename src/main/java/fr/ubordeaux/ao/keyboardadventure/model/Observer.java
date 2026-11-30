@@ -1,11 +1,13 @@
 package fr.ubordeaux.ao.keyboardadventure.model;
 
+import fr.ubordeaux.ao.keyboardadventure.view.EnemyInfo;
+
 import java.util.List;
 
 public interface Observer {
     void update();
 
-    void updateStartBattle(List<Integer> healthList, List<String> enemyLabels);
+    void updateStartBattle(List<EnemyInfo> enemyInfos);
 
     void updateStartDonjon(int playerHealth);
 
