@@ -1,29 +1,54 @@
 package fr.ubordeaux.ao.keyboardadventure.model.enemy;
 
+import java.io.File;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.stream.Stream;
+
 import fr.ubordeaux.ao.keyboardadventure.model.Battle;
 import fr.ubordeaux.ao.keyboardadventure.model.Entity;
 
 public class ConcreteEnemy extends Entity implements Enemy {
 
     // Properties :
-    private String word = "araigne";
+    private String word;
     private Battle battle;
-
+    private static List<String> lignes = null;
 
     // Constructors :
     public ConcreteEnemy(){
         super(2, 1);
+        generateWord();
+
     }
 
-    public ConcreteEnemy(int HP, String word,int damage){
+    public ConcreteEnemy(int HP,int damage){
         super(HP, damage);
-        this.word = word;
+        generateWord();
     }
 
     // Methods :
+    //get random word from json
+    public void generateWord(){
+        if(lignes == null){
+            try{lignes = Files.readAllLines(Path.of("lib/dictionary.txt"), StandardCharsets.UTF_8);
+            }catch(IOException e){
+                throw new UncheckedIOException(e);
+            }
+        }
+        String tmp = lignes.get((int)(Math.random()*(lignes.size())));
+        while(tmp.length()>10){
+            tmp = lignes.get((int)(Math.random()*(lignes.size())));
+        }
+        this.word = tmp.toLowerCase();
+    }
     @Override
     public String getWord() {
-        return word;
+        return this.word;
     }
 
     @Override

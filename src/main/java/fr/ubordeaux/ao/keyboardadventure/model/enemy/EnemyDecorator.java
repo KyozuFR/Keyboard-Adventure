@@ -52,4 +52,9 @@ abstract class EnemyDecorator implements Enemy {
     public Battle getBattle(){
         return enemyDecorator.getBattle();
     }
+
+    @Override
+    public void generateWord(){
+        enemyDecorator.generateWord();
+    }
 }

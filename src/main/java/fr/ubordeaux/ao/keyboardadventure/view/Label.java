@@ -21,6 +21,4 @@ public class Label extends JLabel {
     }
 
     // Methods :
-
-
 }

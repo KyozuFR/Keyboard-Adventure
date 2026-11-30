@@ -23,4 +23,6 @@ public interface Enemy{
 
     void die();
 
+    void generateWord();
+
 }
