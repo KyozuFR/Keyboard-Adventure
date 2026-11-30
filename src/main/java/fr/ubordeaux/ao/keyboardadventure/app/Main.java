@@ -25,10 +25,6 @@ import javax.swing.*;
  */
 public final class Main {
 
-    private static final int SCENE_SIZE = 10;
-
-    private static final Player player = new Player(10, 10);
-
     public static Donjon donjon;
     public static void main(String[] args) {
         SwingUtilities.invokeLater(Main::showScene);

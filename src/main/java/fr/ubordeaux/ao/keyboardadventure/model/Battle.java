@@ -28,11 +28,8 @@ public class Battle {
     public void run(Player player) {
         this.player = player;
         start();
-        while(!isOver()) {
+        while(!isOver() || action) {
             processClock();
-        }
-        while(action) {
-            System.out.println("action");
         }
     }
 

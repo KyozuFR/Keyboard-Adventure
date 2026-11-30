@@ -13,7 +13,7 @@ public class PlayerEntity extends GameEntity {
 
     // Constructors :
     public PlayerEntity() {
-        this(50, 10, 4, 0);
+        this(20, 10, 4, 0);
     }
 
     public PlayerEntity(int health, int xPosition, int yPosition, int zPosition) {

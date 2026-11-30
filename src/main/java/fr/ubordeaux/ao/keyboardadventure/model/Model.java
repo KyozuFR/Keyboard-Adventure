@@ -21,7 +21,7 @@ public class Model implements Subject {
 
     // Methods :
     public void debugDonjon() {
-        player = new Player(50,1);
+        player = new Player(20,1);
         List<Enemy> enemies = new ArrayList<>();
 
         EnemyBuilder builder = EnemyBuilder.baseEnemy();

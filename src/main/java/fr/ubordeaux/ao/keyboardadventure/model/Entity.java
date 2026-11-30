@@ -5,7 +5,7 @@ import fr.ubordeaux.ao.keyboardadventure.model.debuff.Debuff;
 public abstract class Entity {
 
     // Properties :
-    private int maxHealth;
+    private final int maxHealth;
     private int health;
     private int attack;
     private  boolean isAlive = true;
@@ -32,7 +32,6 @@ public abstract class Entity {
             die();
         }
     }
-
 
     public void reset() {
         health = maxHealth;
