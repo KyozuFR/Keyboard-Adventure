@@ -38,6 +38,10 @@ public class Battle {
         for(Enemy enemy : enemies) {
             enemy.reset();
         }
+
+        // Reset timer
+        clock = 0;
+        prevDateTime = System.currentTimeMillis();
     }
 
     public boolean isOver() {
