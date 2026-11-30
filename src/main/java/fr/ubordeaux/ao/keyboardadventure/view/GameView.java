@@ -94,6 +94,7 @@ public class GameView extends View implements Observer {
             EnemyInfo info = enemyInfos.get(i);
             EnemyEntity entity = new EnemyEntity(info.getHealth(), 4+i, 12, 0);
             entity.updateWord(info.getWord());
+            entity.setScale(info.getScale());
 
             scene.addRenderable(entity);
             enemies.add(entity);
