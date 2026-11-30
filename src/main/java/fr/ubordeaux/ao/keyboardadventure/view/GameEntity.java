@@ -34,7 +34,6 @@ public class GameEntity extends AnimatedEntity {
         super(sprite, Orientation.SOUTH, xPosition, yPosition, zPosition);
         this.maxHealth = health;
         this.health = health;
-        System.out.println(maxHealth);
     }
 
     public GameEntity(AnimatedOrientedSprite sprite, int health) {

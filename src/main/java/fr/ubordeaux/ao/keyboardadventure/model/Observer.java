@@ -5,7 +5,9 @@ import java.util.List;
 public interface Observer {
     void update();
 
-    void updateStartBattle(List<String> enemyLabels);
+    void updateStartBattle(List<Integer> healthList, List<String> enemyLabels);
+
+    void updateStartDonjon(int playerHealth);
 
     void updateEndDonjon();
 

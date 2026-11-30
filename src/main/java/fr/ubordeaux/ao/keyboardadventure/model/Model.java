@@ -21,7 +21,7 @@ public class Model implements Subject {
 
     // Methods :
     public void debugDonjon() {
-        player = new Player(20,1);
+        player = new Player(10,1);
         List<Enemy> enemies = new ArrayList<>();
 
         EnemyBuilder builder = EnemyBuilder.baseEnemy();
@@ -48,13 +48,17 @@ public class Model implements Subject {
     }
 
     public void submitWord() {
-        donjon.getCurrentBattle().playerSubmit();
-        notifyWordObservers();
+        if(!donjon.isOver()) {
+            donjon.getCurrentBattle().playerSubmit();
+            notifyWordObservers();
+        }
     }
 
     public void typeChar(char c) {
-        player.writeChar(c);
-        notifyWordObservers();
+        if(!donjon.isOver()) {
+            player.writeChar(c);
+            notifyWordObservers();
+        }
     }
 
     public void eraseChar() {
@@ -72,9 +76,15 @@ public class Model implements Subject {
         observers.remove(o);
     }
 
-    public static void notifyStartBattleObservers(List<String> labels) {
+    public static void notifyStartBattleObservers(List<Integer> healthList, List<String> labels) {
         for(Observer o : observers) {
-            o.updateStartBattle(labels);
+            o.updateStartBattle(healthList, labels);
+        }
+    }
+
+    public static void notifyStartDonjonObservers(int playerHealth) {
+        for(Observer o : observers) {
+            o.updateStartDonjon(playerHealth);
         }
     }
 

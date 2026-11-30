@@ -12,8 +12,8 @@ public class PlayerEntity extends GameEntity {
     private final int HEALTHBAR_Y = -175;
 
     // Constructors :
-    public PlayerEntity() {
-        this(20, 10, 4, 0);
+    public PlayerEntity(int health) {
+        this(health, 5, 3, 0);
     }
 
     public PlayerEntity(int health, int xPosition, int yPosition, int zPosition) {

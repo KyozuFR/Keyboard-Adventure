@@ -25,7 +25,6 @@ import javax.swing.*;
  */
 public final class Main {
 
-    public static Donjon donjon;
     public static void main(String[] args) {
         SwingUtilities.invokeLater(Main::showScene);
     }

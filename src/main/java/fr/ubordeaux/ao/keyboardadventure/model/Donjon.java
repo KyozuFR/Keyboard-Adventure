@@ -25,15 +25,19 @@ public class Donjon {
     }
 
     public void run(Player player) {
+        Model.notifyStartDonjonObservers(player.getHealth());
         start(player);
         while (!isOver()) {
             Battle battle = getCurrentBattle();
 
+            List<Integer> healthList = new ArrayList<>();
             List<String> labels = new ArrayList<>();
             for(Enemy enemy : battle.getEnemies()) {
+                healthList.add(((Entity)enemy).getHealth());
                 labels.add(enemy.getWord());
             }
-            Model.notifyStartBattleObservers(labels);
+
+            Model.notifyStartBattleObservers(healthList, labels);
             battle.run(player);
             nextBattle();
         }
@@ -41,7 +45,7 @@ public class Donjon {
     }
 
     public boolean isOver() {
-        return battles.size() == index;
+        return !player.isAlive() || battles.size() == index;
     }
 
     public void nextBattle() {

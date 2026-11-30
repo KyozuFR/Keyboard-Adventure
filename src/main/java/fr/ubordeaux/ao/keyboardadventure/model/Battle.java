@@ -40,10 +40,6 @@ public class Battle {
         }
     }
 
-    public void setAction(boolean action) {
-        this.action = action;
-    }
-
     public boolean isOver() {
 
         // Condition de défaite (le joueur est vaincu)
@@ -73,7 +69,6 @@ public class Battle {
 
     public void playerSubmit() {
         action = true;
-        System.out.println("Begin submit");
         String word = player.submitWord();
         for(int i = 0; i < enemies.size(); i++) {
 
@@ -92,7 +87,6 @@ public class Battle {
             }
         }
         action = false;
-        System.out.println("End submit");
     }
 
     public void processClock() {

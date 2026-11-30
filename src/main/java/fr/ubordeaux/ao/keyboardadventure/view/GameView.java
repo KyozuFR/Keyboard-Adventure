@@ -27,32 +27,22 @@ public class GameView extends View implements Observer {
     private static final String END_DONJON_BUTTON = "Retour au hub";
 
 
-
     // Properties :
     private final Scene scene;
     private PlayerEntity player;
-    private Label currentWordLabel;
     private List<EnemyEntity> enemies;
 
     // Constructors :
     public GameView() {
         this.scene = new Scene(1500, 1200, SCENE_SIZE, SCENE_SIZE);
         scene.setDebug(DEBUG);
-
         getPanel().setLayout(null);
         floor();
 
         // Player :
-        this.player = new PlayerEntity(20, 5, 2, 0);
-        scene.addRenderable(player);
         scene.startAnimation(24);
         scene.setZoom(ZOOM);
         scene.show();
-
-        // Add label for currentWord :
-        this.currentWordLabel = new Label();
-        this.currentWordLabel.setBounds(0, 0, 800, 40);
-        getPanel().add(this.currentWordLabel);
 
         // Enemies :
         this.enemies = new ArrayList<>();
@@ -96,10 +86,10 @@ public class GameView extends View implements Observer {
         enemies.clear();
     }
 
-    private void addEnemies(List<String> words) {
+    private void addEnemies(List<Integer> healthList, List<String> words) {
         for(int i = 0; i < words.size(); i++) {
 
-            EnemyEntity entity = new EnemyEntity(2, 4+i, 12, 0);
+            EnemyEntity entity = new EnemyEntity(healthList.get(i), 4+i, 12, 0);
             entity.updateWord(words.get(i));
 
             scene.addRenderable(entity);
@@ -113,9 +103,9 @@ public class GameView extends View implements Observer {
     }
 
     @Override
-    public void updateStartBattle(List<String> words) {
+    public void updateStartBattle(List<Integer> healthList, List<String> words) {
         cleanEntity();
-        addEnemies(words);
+        addEnemies(healthList, words);
     }
 
     @Override
@@ -138,21 +128,28 @@ public class GameView extends View implements Observer {
     }
 
     @Override
+    public void updateStartDonjon(int playerHealth) {
+        this.player = new PlayerEntity(playerHealth);
+        scene.addRenderable(player);
+    }
+
+    @Override
     public void updateEndDonjon() {
 
-        JPanel panel = getPanel();
-        FontMetrics metrics = getPanel().getFontMetrics(getPanel().getFont());
+        // Remove old entity
+        scene.removeRenderable(this.player);
+        cleanEntity();
 
+        // Display end menu :
+        JPanel panel = getPanel();
         // Label
-        int width = metrics.stringWidth(END_DONJON_LABEL);
         Label label = new Label(END_DONJON_LABEL, 50);
-        label.setBounds(400, 200, width, 100);
+        label.setBounds(400, 200, 500, 100);
         panel.add(label);
 
         // Bouton return to hub:
-        width = metrics.stringWidth(END_DONJON_BUTTON);
         JButton button = new JButton(END_DONJON_BUTTON);
-        button.setBounds(400, 350, width, 50);
+        button.setBounds(400, 350, 500, 50);
         panel.add(button);
     }
 
@@ -176,7 +173,6 @@ public class GameView extends View implements Observer {
 
     @Override
     public void updateWord(String word) {
-        currentWordLabel.setText(word);
         player.updateWord(word);
     }
 }
