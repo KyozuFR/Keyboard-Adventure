@@ -13,6 +13,8 @@ import fr.ubordeaux.ao.mazing.view.sprite.IsometricSprites;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.util.ArrayList;
@@ -22,9 +24,12 @@ import java.util.concurrent.TimeUnit;
 public class GameView extends View implements Observer {
 
     // Constants :
+    private static final int WINDOW_WIDTH = 1500;
+    private static final int WINDOW_HEIGHT = 1200;
     private static final int SCENE_SIZE = 10;
     private static final int ZOOM = 1;
     private static final boolean DEBUG = true;
+    private static JFrame window;
     private static final String END_DONJON_LABEL = "Donjon terminé !";
     private static final String END_DONJON_BUTTON = "Retour au hub";
 
@@ -36,7 +41,7 @@ public class GameView extends View implements Observer {
 
     // Constructors :
     public GameView() {
-        this.scene = new Scene(1500, 1200, SCENE_SIZE, SCENE_SIZE);
+        this.scene = new Scene(WINDOW_WIDTH, WINDOW_HEIGHT, SCENE_SIZE, SCENE_SIZE);
         scene.setDebug(DEBUG);
         getPanel().setLayout(null);
         floor();
@@ -148,12 +153,12 @@ public class GameView extends View implements Observer {
         JPanel panel = getPanel();
         // Label
         Label label = new Label(END_DONJON_LABEL, 50);
-        label.setBounds(400, 200, 500, 100);
+        label.setBounds((WINDOW_WIDTH - 500) / 2, 200, 500, 100);
         panel.add(label);
 
         // Bouton return to hub:
         JButton button = new JButton(END_DONJON_BUTTON);
-        button.setBounds(400, 350, 500, 50);
+        button.setBounds((WINDOW_WIDTH - 500) / 2, 350, 500, 50);
         panel.add(button);
     }
 
