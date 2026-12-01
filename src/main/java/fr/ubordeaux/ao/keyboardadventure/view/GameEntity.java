@@ -3,7 +3,6 @@ package fr.ubordeaux.ao.keyboardadventure.view;
 import fr.ubordeaux.ao.mazing.view.Orientation;
 import fr.ubordeaux.ao.mazing.view.entity.AnimatedEntity;
 import fr.ubordeaux.ao.mazing.view.sprite.AnimatedOrientedSprite;
-import fr.ubordeaux.ao.mazing.view.sprite.AnimatedSprites;
 
 import java.awt.*;
 
@@ -22,6 +21,7 @@ public class GameEntity extends AnimatedEntity {
     protected int HEALTHBAR_X = 90;
     private static final int HEALTHBAR_W = 70;
     private static final int HEALTHBAR_H = 15;
+    private static final int MOVE_NB_FRAME = 24;
 
     // Properties :
     private String word;
@@ -75,4 +75,14 @@ public class GameEntity extends AnimatedEntity {
         this.health = health;
     }
 
+    public void moveAnimated(double deltaX, double deltaY) {
+
+        double offsetX = deltaX / MOVE_NB_FRAME;
+        double offsetY = deltaY / MOVE_NB_FRAME;
+
+        for(int j = 0; j < MOVE_NB_FRAME; j++) {
+            moveInDirection(offsetX, offsetY);
+            View.sleep(50);
+        }
+    }
 }

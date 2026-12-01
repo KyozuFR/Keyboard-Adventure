@@ -39,6 +39,7 @@ public class GameView extends View implements Observer {
     private PlayerEntity player;
     private final List<EnemyEntity> enemies;
 
+
     // Constructors :
     public GameView() {
         this.scene = new Scene(WINDOW_WIDTH, WINDOW_HEIGHT, SCENE_SIZE, SCENE_SIZE);
@@ -73,14 +74,6 @@ public class GameView extends View implements Observer {
         return scene.getPanel();
     }
 
-    public void sleep(int ms) {
-        try {
-            TimeUnit.MILLISECONDS.sleep(ms);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-    }
-
     @Override
     public void update() {
         // TODO
@@ -95,9 +88,8 @@ public class GameView extends View implements Observer {
 
     private void addEnemies(List<EnemyInfo> enemyInfos) {
 
-        for(int i = 0; i < enemyInfos.size(); i++) {
+        for(EnemyInfo info : enemyInfos) {
 
-            EnemyInfo info = enemyInfos.get(i);
             EnemyEntity entity = new EnemyEntity(info.getHealth(), 4 + enemies.size(), 12, 0);
             entity.updateWord(info.getWord());
             entity.setScale(info.getScale());
@@ -105,10 +97,7 @@ public class GameView extends View implements Observer {
             scene.addRenderable(entity);
             enemies.add(entity);
 
-            for(int j = 0; j < 24; j++) {
-                entity.moveInDirection(0, -0.25);
-                sleep(50);
-            }
+            entity.moveAnimated(0, -6);
         }
     }
 
@@ -125,8 +114,7 @@ public class GameView extends View implements Observer {
         entity.setDeathAnimation();
         sleep(500);
 
-        // On remove la spider
-        // enemies.remove(entity);
+        // We remove spider but only on the scene
         scene.removeRenderable(entity);
     }
 
