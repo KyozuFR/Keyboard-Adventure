@@ -23,5 +23,6 @@ public class Projectile extends ConcreteEnemy {
     public void attack(Entity entity) {
         entity.hurt(DAMAGE);
         entity.addDebuff(new FireDebuff());
+        die();
     }
 }
