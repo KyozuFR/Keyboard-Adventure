@@ -33,7 +33,7 @@ public class Donjon {
             List<Integer> healthList = new ArrayList<>();
             List<String> labels = new ArrayList<>();
             for(Enemy enemy : battle.getEnemies()) {
-                healthList.add(((Entity)enemy).getHealth());
+                healthList.add(enemy.getHealth());
                 labels.add(enemy.getWord());
             }
 
