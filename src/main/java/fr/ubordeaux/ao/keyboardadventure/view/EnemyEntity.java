@@ -58,7 +58,7 @@ public class EnemyEntity extends GameEntity {
         super.renderInScreen(g, screenX, screenY, animationTick, zoom);
 
         if(color.getAlpha() <= 0) {
-            return;git st
+            return;
         }
         g.setColor(color);
         g.fillRect(screenX + COLOR_X, screenY + COLOR_Y, COLOR_W, COLOR_H);
