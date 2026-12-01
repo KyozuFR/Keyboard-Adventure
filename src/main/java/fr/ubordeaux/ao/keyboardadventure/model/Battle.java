@@ -78,7 +78,7 @@ public class Battle {
 
             Enemy enemy = enemies.get(i);
             if(enemy.isAlive() && word.compareTo(enemy.getWord()) == 0) {
-                player.attack((Entity)enemy);
+                player.attack(enemy);
                 Model.notifyPlayerAttackObservers();
 
                 if(!enemy.isAlive()) {
@@ -86,7 +86,7 @@ public class Battle {
                 }
                 else {
                     enemy.generateWord();
-                    Model.notifyEnemyHitObservers(i, ((Entity) enemy).getHealth(), enemy.getWord());
+                    Model.notifyEnemyHitObservers(i, enemy.getHealth(), enemy.getWord());
                 }
             }
         }
