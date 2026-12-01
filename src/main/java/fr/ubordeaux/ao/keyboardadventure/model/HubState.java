@@ -9,6 +9,7 @@ public class HubState implements ModelState{
     }
     @Override
     public void submitWord() {
+        hub.submitWord();
     }
 
     @Override
