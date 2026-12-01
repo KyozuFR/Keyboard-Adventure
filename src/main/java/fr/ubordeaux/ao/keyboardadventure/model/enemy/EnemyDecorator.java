@@ -2,6 +2,7 @@ package fr.ubordeaux.ao.keyboardadventure.model.enemy;
 
 import fr.ubordeaux.ao.keyboardadventure.model.Battle;
 import fr.ubordeaux.ao.keyboardadventure.model.Entity;
+import fr.ubordeaux.ao.keyboardadventure.model.debuff.Debuff;
 
 abstract class EnemyDecorator implements Enemy {
 
@@ -9,7 +10,7 @@ abstract class EnemyDecorator implements Enemy {
     private final Enemy enemyDecorator;
 
     // Constructors :
-    protected EnemyDecorator(Enemy enemyDecorator){
+    public EnemyDecorator(Enemy enemyDecorator) {
         this.enemyDecorator = enemyDecorator;
     }
 
@@ -38,9 +39,20 @@ abstract class EnemyDecorator implements Enemy {
     public  void die(){
         enemyDecorator.die();
     }
-    @Override 
+
+    @Override
     public boolean isAlive(){
         return enemyDecorator.isAlive();
+    }
+
+    @Override
+    public void addDebuff(Debuff debuff) {
+        enemyDecorator.addDebuff(debuff);
+    }
+
+    @Override
+    public int getHealth() {
+        return enemyDecorator.getHealth();
     }
 
     @Override

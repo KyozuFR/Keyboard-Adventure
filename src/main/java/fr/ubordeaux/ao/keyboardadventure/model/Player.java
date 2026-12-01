@@ -1,6 +1,6 @@
 package fr.ubordeaux.ao.keyboardadventure.model;
 
-public class Player extends Entity {
+public class Player extends EntityConcrete {
 
     // Properties :
     private String currentWord;
@@ -10,7 +10,7 @@ public class Player extends Entity {
         super(health,Damage);
         this.currentWord = "";
     }
-    
+
     @Override
     public void hurt(int damage){
         super.hurt(damage);

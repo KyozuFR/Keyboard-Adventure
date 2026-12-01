@@ -1,18 +1,16 @@
 package fr.ubordeaux.ao.keyboardadventure.model.enemy;
 
-import java.io.File;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
-import java.util.stream.Stream;
 
 import fr.ubordeaux.ao.keyboardadventure.model.Battle;
-import fr.ubordeaux.ao.keyboardadventure.model.Entity;
+import fr.ubordeaux.ao.keyboardadventure.model.EntityConcrete;
 
-public class ConcreteEnemy extends Entity implements Enemy {
+public class ConcreteEnemy extends EntityConcrete implements Enemy {
 
     // Properties :
     private String word;
@@ -32,8 +30,9 @@ public class ConcreteEnemy extends Entity implements Enemy {
     }
 
     // Methods :
-    //get random word from json
-    public void generateWord(){
+    //get random word from JSON
+    @Override
+    public void generateWord() {
         if(lignes == null){
             try{lignes = Files.readAllLines(Path.of("lib/dictionary.txt"), StandardCharsets.UTF_8);
             }catch(IOException e){
