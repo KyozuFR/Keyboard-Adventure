@@ -27,7 +27,7 @@ public class Model implements Subject {
 
         EnemyBuilder builder = EnemyBuilder.baseEnemy();
         enemies.add(builder.build());
-        builder = EnemyBuilder.baseEnemy();
+        builder = EnemyBuilder.baseEnemy().fireEnemy();
         enemies.add(builder.build());
 
         List<Battle> battles = new ArrayList<>();

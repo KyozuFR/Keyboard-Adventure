@@ -94,9 +94,9 @@ public class GameView extends View implements Observer {
             EnemyEntity entity;
             switch (info.getType()) {
                 case FIREBALL -> entity = new ProjectileEntity(4 + enemies.size(), 12, 0);
+                case FIRE -> entity = new EnemyEntity(info.getHealth(), 4 + enemies.size(), 12, 0, new Color(255, 0, 0, 100));
                 default -> entity = new EnemyEntity(info.getHealth(), 4 + enemies.size(), 12, 0);
             }
-
             entity.updateWord(info.getWord());
 
             scene.addRenderable(entity);
