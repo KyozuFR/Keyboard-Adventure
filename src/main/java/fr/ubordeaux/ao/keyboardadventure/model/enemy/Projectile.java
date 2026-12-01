@@ -25,4 +25,9 @@ public class Projectile extends ConcreteEnemy {
         entity.addDebuff(new FireDebuff());
         die();
     }
+
+    @Override
+    public EnemyType getType() {
+        return EnemyType.FIREBALL;
+    }
 }

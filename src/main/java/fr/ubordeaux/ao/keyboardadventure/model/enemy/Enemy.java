@@ -12,4 +12,6 @@ public interface Enemy extends Entity {
     Battle getBattle();
 
     void setBattle(Battle battle);
+
+    EnemyType getType();
 }

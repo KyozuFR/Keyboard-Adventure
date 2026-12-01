@@ -2,6 +2,7 @@ package fr.ubordeaux.ao.keyboardadventure.view;
 
 import fr.ubordeaux.ao.keyboardadventure.model.Observer;
 import fr.ubordeaux.ao.keyboardadventure.model.enemy.Enemy;
+import fr.ubordeaux.ao.keyboardadventure.model.enemy.EnemyType;
 import fr.ubordeaux.ao.mazing.Scene;
 import fr.ubordeaux.ao.mazing.view.Orientation;
 import fr.ubordeaux.ao.mazing.view.Point;
@@ -90,9 +91,13 @@ public class GameView extends View implements Observer {
 
         for(EnemyInfo info : enemyInfos) {
 
-            EnemyEntity entity = new EnemyEntity(info.getHealth(), 4 + enemies.size(), 12, 0);
+            EnemyEntity entity;
+            switch (info.getType()) {
+                case FIREBALL -> entity = new ProjectileEntity(4 + enemies.size(), 12, 0);
+                default -> entity = new EnemyEntity(info.getHealth(), 4 + enemies.size(), 12, 0);
+            }
+
             entity.updateWord(info.getWord());
-            entity.setScale(info.getScale());
 
             scene.addRenderable(entity);
             enemies.add(entity);
@@ -157,9 +162,17 @@ public class GameView extends View implements Observer {
         entity.setAttackAnimation();
         player.setHitAnimation();
         player.updateHealth(newHealth);
+
         sleep(500);
-        entity.setWalkAnimation();
+
         player.setIdleAnimation();
+
+        // Remove entity if it is a fireball
+        if(entity instanceof ProjectileEntity) {
+            scene.removeRenderable(entity);
+            return;
+        }
+        entity.setWalkAnimation();
     }
 
     @Override

@@ -19,4 +19,9 @@ public class FireEnemyDecorator extends EnemyDecorator{
     public void attack(Entity entity){
       getBattle().addEnemy(new Projectile());
     }
+
+    @Override
+    public EnemyType getType() {
+        return EnemyType.FIRE;
+    }
 }

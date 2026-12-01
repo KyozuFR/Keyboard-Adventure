@@ -1,18 +1,20 @@
 package fr.ubordeaux.ao.keyboardadventure.view;
 
+import fr.ubordeaux.ao.keyboardadventure.model.enemy.EnemyType;
+
 public class EnemyInfo {
 
     // Properties :
     private int health;
     private String word;
-    private double scale;
+    private EnemyType type;
 
 
     // Constructors :
-    public EnemyInfo(int health, String word, double scale) {
+    public EnemyInfo(int health, String word, EnemyType type) {
         this.health = health;
         this.word = word;
-        this.scale = scale;
+        this.type = type;
     }
 
     // Getters
@@ -24,7 +26,7 @@ public class EnemyInfo {
         return word;
     }
 
-    public double getScale() {
-        return scale;
+    public EnemyType getType() {
+        return type;
     }
 }
