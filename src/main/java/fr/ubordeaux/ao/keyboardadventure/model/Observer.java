@@ -22,4 +22,6 @@ public interface Observer {
     void updatePlayerAttack();
 
     void updateWord(String word);
+
+    void updateAddEnemies(List<EnemyInfo> infos);
 }

@@ -22,7 +22,7 @@ public class Model implements Subject {
 
     // Methods :
     public void debugDonjon() {
-        player = new Player(10,1);
+        player = new Player(100,1);
         List<Enemy> enemies = new ArrayList<>();
 
         EnemyBuilder builder = EnemyBuilder.baseEnemy();
@@ -34,7 +34,7 @@ public class Model implements Subject {
         battles.add(new Battle(enemies));
 
         enemies = new ArrayList<>();
-        builder = EnemyBuilder.baseEnemy().dummyEnemy();
+        builder = EnemyBuilder.baseEnemy().fireEnemy();
         enemies.add(builder.build());
         battles.add(new Battle(enemies));
 
@@ -122,6 +122,12 @@ public class Model implements Subject {
     public static void notifyPlayerAttackObservers() {
         for(Observer o : observers) {
             o.updatePlayerAttack();
+        }
+    }
+
+    public static void notifyAddEnemiesObservers(List<EnemyInfo> enemyInfos) {
+        for(Observer o : observers) {
+            o.updateAddEnemies(enemyInfos);
         }
     }
 

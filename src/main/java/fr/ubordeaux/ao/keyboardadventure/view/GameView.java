@@ -94,10 +94,11 @@ public class GameView extends View implements Observer {
     }
 
     private void addEnemies(List<EnemyInfo> enemyInfos) {
+
         for(int i = 0; i < enemyInfos.size(); i++) {
 
             EnemyInfo info = enemyInfos.get(i);
-            EnemyEntity entity = new EnemyEntity(info.getHealth(), 4+i, 12, 0);
+            EnemyEntity entity = new EnemyEntity(info.getHealth(), 4 + enemies.size(), 12, 0);
             entity.updateWord(info.getWord());
             entity.setScale(info.getScale());
 
@@ -183,5 +184,10 @@ public class GameView extends View implements Observer {
     @Override
     public void updateWord(String word) {
         player.updateWord(word);
+    }
+
+    @Override
+    public void updateAddEnemies(List<EnemyInfo> infos) {
+        addEnemies(infos);
     }
 }

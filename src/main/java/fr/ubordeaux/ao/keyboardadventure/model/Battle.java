@@ -1,6 +1,7 @@
 package fr.ubordeaux.ao.keyboardadventure.model;
 
 import fr.ubordeaux.ao.keyboardadventure.model.enemy.Enemy;
+import fr.ubordeaux.ao.keyboardadventure.view.EnemyInfo;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,6 +37,7 @@ public class Battle {
     public void start() {
         // Restore enemies health
         for(Enemy enemy : enemies) {
+            enemy.setBattle(this);
             enemy.reset();
         }
 
@@ -48,6 +50,7 @@ public class Battle {
 
         // Condition de défaite (le joueur est vaincu)
         if(!player.isAlive()) {
+            System.out.println("Défaite du joueur !");
             return true;
         }
 
@@ -115,11 +118,19 @@ public class Battle {
     public void addEnemy(Enemy enemy) {
         enemy.setBattle(this);
         this.enemies.add(enemy);
+
+        // Notify view
+        EnemyInfo info = new EnemyInfo(enemy.getHealth(), enemy.getWord(), 1);
+        Model.notifyAddEnemiesObservers(List.of(info));
     }
 
-    public void addProjectile(Enemy enemy){
+    public void addProjectile(Enemy enemy) {
         projectlist.add(enemy);
         enemy.setBattle(this);
         enemy.attack(player);
+
+        // Notify view
+        EnemyInfo info = new EnemyInfo(enemy.getHealth(), enemy.getWord(), 0.5);
+        Model.notifyAddEnemiesObservers(List.of(info));
     }
 }
