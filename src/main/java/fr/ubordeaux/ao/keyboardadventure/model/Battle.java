@@ -1,7 +1,10 @@
 package fr.ubordeaux.ao.keyboardadventure.model;
 
 import fr.ubordeaux.ao.keyboardadventure.model.enemy.Enemy;
+import fr.ubordeaux.ao.keyboardadventure.model.enemy.Projectile;
 import fr.ubordeaux.ao.keyboardadventure.view.EnemyInfo;
+import fr.ubordeaux.ao.mazing.view.entity.AnimatedEntity;
+import fr.ubordeaux.ao.mazing.view.sprite.AnimatedSprites;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,7 +15,7 @@ public class Battle {
     private static final long PERIOD = 7; // Attack delay in s
     private Player player;
     private List<Enemy> enemies;
-    private List<Enemy> projectlist = new ArrayList<Enemy>();
+    private List<Enemy> enemiesWaitingRoom = new ArrayList<>();
     private long clock;
     private long prevDateTime;
     private boolean action;
@@ -64,6 +67,12 @@ public class Battle {
         return count == enemies.size();
     }
 
+    private void enemiesAwake() {
+        // We awake all enemies which wait to be added
+        enemies.addAll(enemiesWaitingRoom);
+        enemiesWaitingRoom.clear();
+    }
+
     public void enemiesAttack() {
         for (int i = 0; i < enemies.size(); i++) {
             Enemy enemy = enemies.get(i);
@@ -72,11 +81,13 @@ public class Battle {
                 Model.notifyEnemyAttackObservers(i, player.getHealth());
             }
         }
+        enemiesAwake();
     }
 
     public void playerSubmit() {
         action = true;
         String word = player.submitWord();
+
         for(int i = 0; i < enemies.size(); i++) {
 
             Enemy enemy = enemies.get(i);
@@ -117,20 +128,10 @@ public class Battle {
 
     public void addEnemy(Enemy enemy) {
         enemy.setBattle(this);
-        this.enemies.add(enemy);
+        enemiesWaitingRoom.add(enemy);
 
         // Notify view
         EnemyInfo info = new EnemyInfo(enemy.getHealth(), enemy.getWord(), 1);
-        Model.notifyAddEnemiesObservers(List.of(info));
-    }
-
-    public void addProjectile(Enemy enemy) {
-        projectlist.add(enemy);
-        enemy.setBattle(this);
-        enemy.attack(player);
-
-        // Notify view
-        EnemyInfo info = new EnemyInfo(enemy.getHealth(), enemy.getWord(), 0.5);
         Model.notifyAddEnemiesObservers(List.of(info));
     }
 }

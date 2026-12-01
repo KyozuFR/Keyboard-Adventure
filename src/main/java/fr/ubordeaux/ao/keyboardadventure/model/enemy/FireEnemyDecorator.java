@@ -17,7 +17,6 @@ public class FireEnemyDecorator extends EnemyDecorator{
 
     @Override 
     public void attack(Entity entity){
-      this.getBattle().addProjectile(Builder.fireBall(entity).build());
-      System.out.println("fireBall Created");
+      getBattle().addEnemy(new Projectile());
     }
 }

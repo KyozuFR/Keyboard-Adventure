@@ -11,7 +11,7 @@ public abstract class EntityConcrete implements Entity {
     private  boolean isAlive = true;
 
     // Constructor :
-    public EntityConcrete(int health, int attack ) {
+    public EntityConcrete(int health, int attack) {
         this.health = health;
         this.maxHealth = health;
         this.attack = attack;
@@ -49,7 +49,7 @@ public abstract class EntityConcrete implements Entity {
     }
 
     @Override
-    public void die(){
+    public void die() {
         isAlive = false;
     }
 
