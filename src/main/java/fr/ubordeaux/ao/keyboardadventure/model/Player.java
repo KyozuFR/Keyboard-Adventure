@@ -29,6 +29,7 @@ public class Player implements Entity {
 
     public String submitWord() {
         String result = currentWord;
+        System.out.println("Current word player: " + currentWord);
         currentWord = "";
         return result;
     }

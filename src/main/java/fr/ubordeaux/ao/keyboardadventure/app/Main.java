@@ -2,6 +2,7 @@ package fr.ubordeaux.ao.keyboardadventure.app;
 import fr.ubordeaux.ao.keyboardadventure.controller.BagOfCommands;
 import fr.ubordeaux.ao.keyboardadventure.controller.Controller;
 import fr.ubordeaux.ao.keyboardadventure.controller.KeyboardController;
+import fr.ubordeaux.ao.keyboardadventure.model.DonjonState;
 import fr.ubordeaux.ao.keyboardadventure.model.Model;
 import fr.ubordeaux.ao.keyboardadventure.view.GameView;
 

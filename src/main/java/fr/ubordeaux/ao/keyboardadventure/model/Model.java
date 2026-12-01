@@ -13,10 +13,15 @@ public class Model implements Subject {
     private Donjon donjon;
     private Player player;
     private static List<Observer> observers;
+    private ModelState currentState;
 
     // Constructors :
     public Model() {
         Model.observers = new ArrayList<>();
+    }
+
+    public void setState(ModelState state) {
+        this.currentState = state;
     }
 
     // Methods :
@@ -38,21 +43,27 @@ public class Model implements Subject {
 
     public void startDonjon(Player player, Donjon donjon) {
         this.donjon = donjon;
+        setState(new DonjonState(donjon,player));
         donjon.run(player);
     }
 
+    public void startHub(){
+        Hub hub = new Hub();
+        setState(new HubState(hub));
+    }
+
     public void submitWord() {
-        donjon.getCurrentBattle().playerSubmit();
+        currentState.submitWord();
         notifyObservers();
     }
 
     public void typeChar(char c) {
-        player.writeChar(c);
+        currentState.typeChar(c);
         notifyObservers();
     }
 
     public void eraseChar() {
-        player.eraseChar();
+        currentState.eraseChar();
         notifyObservers();
     }
 

@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-public class GameView extends View implements Observer {
+public class GameView extends View{
 
     // Constants :
     private static final int SCENE_SIZE = 20;
