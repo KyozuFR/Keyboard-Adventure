@@ -30,7 +30,6 @@ public class GameView extends View implements Observer {
     private static final int SCENE_SIZE = 10;
     private static final int ZOOM = 1;
     private static final boolean DEBUG = true;
-    private static JFrame window;
     private static final String END_DONJON_LABEL = "Donjon terminé !";
     private static final String END_DONJON_BUTTON = "Retour au hub";
 
@@ -143,16 +142,17 @@ public class GameView extends View implements Observer {
         scene.removeRenderable(this.player);
         cleanEntity();
 
-        // Display end menu :
+        // Display end menu
         JPanel panel = getPanel();
+
         // Label
         Label label = new Label(END_DONJON_LABEL, 50);
-        label.setBounds((WINDOW_WIDTH - 500) / 2, 200, 500, 100);
+        label.setBounds((WINDOW_WIDTH - 500) / 2, 300, 500, 100);
         panel.add(label);
 
         // Bouton return to hub:
         JButton button = new JButton(END_DONJON_BUTTON);
-        button.setBounds((WINDOW_WIDTH - 500) / 2, 350, 500, 50);
+        button.setBounds((WINDOW_WIDTH - 500) / 2, 450, 500, 50);
         panel.add(button);
     }
 
