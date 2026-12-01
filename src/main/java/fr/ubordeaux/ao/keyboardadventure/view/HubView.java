@@ -5,6 +5,7 @@ import fr.ubordeaux.ao.mazing.view.Orientation;
 import fr.ubordeaux.ao.mazing.view.entity.FloorTile;
 import fr.ubordeaux.ao.mazing.view.sprite.IsometricSprites;
 
+import javax.swing.*;
 import java.util.List;
 
 public class HubView extends View{
@@ -16,9 +17,15 @@ public class HubView extends View{
     private final Scene scene;
     private PlayerEntity player;
 
-    public HubView(Scene scene) {
+    public HubView() {
         this.scene = new Scene(800, 600, SCENE_SIZE, SCENE_SIZE);
         floor();
+
+        this.player = new PlayerEntity(10, 7, 0);
+        scene.addRenderable(player);
+        scene.startAnimation(24);
+        scene.show();
+        getPanel().setLayout(null);
     }
 
     // Methods :
@@ -32,6 +39,10 @@ public class HubView extends View{
                         x, y, 0));
             }
         }
+    }
+
+    public JPanel getPanel() {
+        return scene.getPanel();
     }
 
     @Override

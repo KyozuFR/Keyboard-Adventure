@@ -3,8 +3,10 @@ import fr.ubordeaux.ao.keyboardadventure.controller.BagOfCommands;
 import fr.ubordeaux.ao.keyboardadventure.controller.Controller;
 import fr.ubordeaux.ao.keyboardadventure.controller.KeyboardController;
 import fr.ubordeaux.ao.keyboardadventure.model.DonjonState;
+import fr.ubordeaux.ao.keyboardadventure.model.Hub;
 import fr.ubordeaux.ao.keyboardadventure.model.Model;
 import fr.ubordeaux.ao.keyboardadventure.view.GameView;
+import fr.ubordeaux.ao.keyboardadventure.view.HubView;
 
 import javax.swing.*;
 
@@ -20,16 +22,15 @@ public final class Main {
     private static void showScene() {
 
         Model model = new Model();
-        GameView view = new GameView();
-        Controller controller = new Controller(view, model);
+        //GameView view = new GameView();
+        Hub hub = model.startHub();
+        HubView hubview = new HubView();
+        Controller controller = new Controller(hubview, model);
         KeyboardController keyboardController = new KeyboardController(controller);
 
-        view.getPanel().addKeyListener(keyboardController);
-        view.getPanel().setFocusable(true);
-        model.addObserver(view);
-
-        Thread thread = new Thread(model::debugDonjon);
-        thread.start();
+        hubview.getPanel().addKeyListener(keyboardController);
+        hubview.getPanel().setFocusable(true);
+        model.addObserver(hubview);
 
         Thread thread_command = new Thread(BagOfCommands.INSTANCE);
         thread_command.start();

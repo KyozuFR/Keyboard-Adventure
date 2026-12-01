@@ -10,8 +10,6 @@ import java.util.List;
 public class Model implements Subject {
 
     // Properties:
-    private Donjon donjon;
-    private Player player;
     private static List<Observer> observers;
     private ModelState currentState;
 
@@ -25,31 +23,16 @@ public class Model implements Subject {
     }
 
     // Methods :
-    public void debugDonjon() {
-        player = new Player(50);
-        List<Enemy> enemies = new ArrayList<>();
-
-        EnemyBuilder builder = EnemyBuilder.baseEnemy();
-        enemies.add(builder.build());
-        builder = EnemyBuilder.baseEnemy();
-        enemies.add(builder.build());
-
-        List<Battle> battles = new ArrayList<>();
-        battles.add(new Battle(player, enemies));
-        Donjon donjon = new Donjon(battles);
-
-        startDonjon(player, donjon);
-    }
 
     public void startDonjon(Player player, Donjon donjon) {
-        this.donjon = donjon;
         setState(new DonjonState(donjon,player));
         donjon.run(player);
     }
 
-    public void startHub(){
-        Hub hub = new Hub();
+    public Hub startHub(){
+        Hub hub = new Hub(this);
         setState(new HubState(hub));
+        return hub;
     }
 
     public void submitWord() {
