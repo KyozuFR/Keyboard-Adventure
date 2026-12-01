@@ -8,6 +8,8 @@ public interface Entity {
 
     void hurt(int damage);
 
+    void freeze();
+
     void reset();
 
     int getHealth();

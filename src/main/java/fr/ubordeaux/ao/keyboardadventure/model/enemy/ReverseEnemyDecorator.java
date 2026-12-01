@@ -1,15 +1,15 @@
 package fr.ubordeaux.ao.keyboardadventure.model.enemy;
 
-public class DummyEnemyDecorator extends EnemyDecorator {
+public class ReverseEnemyDecorator extends EnemyDecorator {
 
     // Constructors :
-    DummyEnemyDecorator(Enemy enemy){
+    ReverseEnemyDecorator(Enemy enemy){
         super(enemy);
     }
 
     // Methods :
     @Override
     public String getWord() {
-        return super.getWord() + " dumbass";
+        return new StringBuilder(super.getWord()).reverse().toString();
     }
 }

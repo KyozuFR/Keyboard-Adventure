@@ -9,9 +9,12 @@ public abstract class EntityConcrete implements Entity {
     private int health;
     private int attack;
     private  boolean isAlive = true;
+    private AttackStrategy attackStrategy;
+    private boolean isFroozen = false;
 
     // Constructor :
     public EntityConcrete(int health, int attack ) {
+        this.attackStrategy = new BaseAttackStrategy();
         this.health = health;
         this.maxHealth = health;
         this.attack = attack;
@@ -26,7 +29,7 @@ public abstract class EntityConcrete implements Entity {
 
     @Override
     public void attack(Entity entity) {
-        entity.hurt(attack);
+        attackStrategy.attack(entity,attack);
     }
 
     @Override
@@ -35,6 +38,11 @@ public abstract class EntityConcrete implements Entity {
         if(health <= 0) {
             die();
         }
+    }
+
+    @Override
+    public void freeze(){
+        isFroozen = true;
     }
 
     @Override

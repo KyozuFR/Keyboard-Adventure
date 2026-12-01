@@ -1,10 +1,15 @@
 package fr.ubordeaux.ao.keyboardadventure.model;
 
+import fr.ubordeaux.ao.keyboardadventure.model.debuff.Debuff;
+
+import java.util.List;
+
 public class Player extends EntityConcrete {
 
     // Properties :
     private String currentWord;
-
+    private boolean isFroozen = false;
+    
     // Constructor :
     public Player(int health,int Damage) {
         super(health,Damage);
@@ -18,9 +23,15 @@ public class Player extends EntityConcrete {
         // System.out.println("current life: " + this.health);
     }
     // Methods :
-    public void writeChar(char c) {
+    public void writeChar(char c){
+        if(isFroozen) {
+            isFroozen = false;
+            return;
+        }
         currentWord += c;
     }
+
+
 
     public void eraseChar() {
         if(currentWord == null || currentWord.isEmpty()) {
