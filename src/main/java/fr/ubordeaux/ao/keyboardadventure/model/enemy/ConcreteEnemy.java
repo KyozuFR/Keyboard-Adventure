@@ -1,57 +1,62 @@
 package fr.ubordeaux.ao.keyboardadventure.model.enemy;
 
-import fr.ubordeaux.ao.keyboardadventure.model.Entity;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
 
-public class ConcreteEnemy implements Enemy {
+import fr.ubordeaux.ao.keyboardadventure.model.Battle;
+import fr.ubordeaux.ao.keyboardadventure.model.EntityConcrete;
+
+public class ConcreteEnemy extends EntityConcrete implements Enemy {
 
     // Properties :
-    private int maxHealth = 1;
-    private int health = maxHealth;
-    private String word = "araigne";
-    private  int damage = 1;
+    private String word;
+    private Battle battle;
+    private static List<String> lignes = null;
 
     // Constructors :
     public ConcreteEnemy(){
+        super(2, 1);
+        generateWord();
 
     }
 
-    public ConcreteEnemy(int health, String word, int damage){
-        this.maxHealth = health;
-        this.health = maxHealth;
-        this.word = word;
-        this.damage = damage;
+    public ConcreteEnemy(int HP,int damage){
+        super(HP, damage);
+        generateWord();
     }
 
     // Methods :
+    //get random word from JSON
+    @Override
+    public void generateWord() {
+        if(lignes == null){
+            try{lignes = Files.readAllLines(Path.of("lib/dictionary.txt"), StandardCharsets.UTF_8);
+            }catch(IOException e){
+                throw new UncheckedIOException(e);
+            }
+        }
+        String tmp = lignes.get((int)(Math.random()*(lignes.size())));
+        while(tmp.length()>10){
+            tmp = lignes.get((int)(Math.random()*(lignes.size())));
+        }
+        this.word = tmp.toLowerCase();
+    }
     @Override
     public String getWord() {
-        return word;
+        return this.word;
     }
 
     @Override
-    public void attack(Entity entity) {
-        entity.hurt(damage);
+    public void setBattle(Battle battle){
+        this.battle = battle;
     }
 
     @Override
-    public void hurt(int damage) {
-        health -= damage;
-        if(health <=0){
-            die();
-        }
-    }
-
-    @Override
-    public int getHealth() {
-        return this.health;
-    }
-
-    @Override
-    public void reset() {
-        health = maxHealth;
-    }
-
-    private void die(){
-        //TO DO
+    public Battle getBattle(){
+        return this.battle;
     }
 }

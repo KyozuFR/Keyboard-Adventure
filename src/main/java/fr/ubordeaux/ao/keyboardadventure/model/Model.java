@@ -1,5 +1,10 @@
 package fr.ubordeaux.ao.keyboardadventure.model;
 
+import fr.ubordeaux.ao.keyboardadventure.model.enemy.ConcreteEnemy;
+import fr.ubordeaux.ao.keyboardadventure.model.enemy.Enemy;
+import fr.ubordeaux.ao.keyboardadventure.model.enemy.EnemyBuilder;
+import fr.ubordeaux.ao.keyboardadventure.view.EnemyInfo;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -8,32 +13,58 @@ public class Model implements Subject {
     // Properties:
     private Donjon donjon;
     private Player player;
-    List<Observer> observers;
+    private static List<Observer> observers;
 
     // Constructors :
     public Model() {
-        this.observers = new ArrayList<>();
+        Model.observers = new ArrayList<>();
     }
 
     // Methods :
+    public void debugDonjon() {
+        player = new Player(10,1);
+        List<Enemy> enemies = new ArrayList<>();
+
+        EnemyBuilder builder = EnemyBuilder.baseEnemy();
+        enemies.add(builder.build());
+        builder = EnemyBuilder.baseEnemy();
+        enemies.add(builder.build());
+
+        List<Battle> battles = new ArrayList<>();
+        battles.add(new Battle(enemies));
+
+        enemies = new ArrayList<>();
+        builder = EnemyBuilder.baseEnemy().dummyEnemy();
+        enemies.add(builder.build());
+        battles.add(new Battle(enemies));
+
+        Donjon donjon = new Donjon(battles);
+
+        startDonjon(player, donjon);
+    }
+
     public void startDonjon(Player player, Donjon donjon) {
         this.donjon = donjon;
         donjon.run(player);
     }
 
     public void submitWord() {
-        donjon.getCurrentBattle().playerSubmit();
-        notifyObservers();
+        if(!donjon.isOver()) {
+            donjon.getCurrentBattle().playerSubmit();
+            notifyWordObservers();
+        }
     }
 
     public void typeChar(char c) {
-        player.writeChar(c);
-        notifyObservers();
+        if(!donjon.isOver()) {
+            player.writeChar(c);
+            notifyWordObservers();
+        }
     }
 
     public void eraseChar() {
         player.eraseChar();
-        notifyObservers();
+        notifyWordObservers();
     }
 
     @Override
@@ -44,6 +75,54 @@ public class Model implements Subject {
     @Override
     public void removeObserver(Observer o) {
         observers.remove(o);
+    }
+
+    public static void notifyStartBattleObservers(List<EnemyInfo> enemyInfos) {
+        for(Observer o : observers) {
+            o.updateStartBattle(enemyInfos);
+        }
+    }
+
+    public static void notifyStartDonjonObservers(int playerHealth) {
+        for(Observer o : observers) {
+            o.updateStartDonjon(playerHealth);
+        }
+    }
+
+    public static void notifyEndDonjonObservers() {
+        for(Observer o : observers) {
+            o.updateEndDonjon();
+        }
+    }
+
+    public static void notifyEnemyAttackObservers(int index, int newHealth) {
+        for(Observer o : observers) {
+            o.updateEnemyAttack(index, newHealth);
+        }
+    }
+
+    public static void notifyEnemyDeathObservers(int index) {
+        for(Observer o : observers) {
+            o.updateEnemyDeath(index);
+        }
+    }
+
+    public static void notifyEnemyHitObservers(int i, int newHealth, String newWord) {
+        for(Observer o : observers) {
+            o.updateEnemyHit(i, newHealth, newWord);
+        }
+    }
+
+    public void notifyWordObservers() {
+        for(Observer o : observers) {
+            o.updateWord(player.getCurrentWord());
+        }
+    }
+
+    public static void notifyPlayerAttackObservers() {
+        for(Observer o : observers) {
+            o.updatePlayerAttack();
+        }
     }
 
     @Override

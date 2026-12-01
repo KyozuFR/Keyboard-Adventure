@@ -1,5 +1,9 @@
 package fr.ubordeaux.ao.keyboardadventure.model;
 
+import fr.ubordeaux.ao.keyboardadventure.model.enemy.Enemy;
+import fr.ubordeaux.ao.keyboardadventure.view.EnemyInfo;
+
+import java.util.ArrayList;
 import java.util.List;
 
 public class Donjon {
@@ -22,16 +26,25 @@ public class Donjon {
     }
 
     public void run(Player player) {
+        Model.notifyStartDonjonObservers(player.getHealth());
         start(player);
         while (!isOver()) {
             Battle battle = getCurrentBattle();
-            battle.run();
+
+            List<EnemyInfo> enemyInfos = new ArrayList<>();
+            for(Enemy enemy : battle.getEnemies()) {
+                enemyInfos.add(new EnemyInfo(((Entity)enemy).getHealth(), enemy.getWord(), 1));
+            }
+            Model.notifyStartBattleObservers(enemyInfos);
+
+            battle.run(player);
             nextBattle();
         }
+        Model.notifyEndDonjonObservers();
     }
 
     public boolean isOver() {
-        return battles.size() == index;
+        return !player.isAlive() || battles.size() == index;
     }
 
     public void nextBattle() {

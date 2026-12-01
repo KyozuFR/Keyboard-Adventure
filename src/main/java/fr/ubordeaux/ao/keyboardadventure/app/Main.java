@@ -1,4 +1,20 @@
 package fr.ubordeaux.ao.keyboardadventure.app;
+import fr.ubordeaux.ao.keyboardadventure.model.Battle;
+import fr.ubordeaux.ao.keyboardadventure.model.Donjon;
+import fr.ubordeaux.ao.keyboardadventure.model.Player;
+import fr.ubordeaux.ao.keyboardadventure.model.enemy.Enemy;
+import fr.ubordeaux.ao.keyboardadventure.model.enemy.EnemyBuilder;
+
+
+import javax.swing.SwingUtilities;
+
+
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.util.Arrays;
+import java.util.List;
+
+import fr.ubordeaux.ao.keyboardadventure.controller.BagOfCommands;
 import fr.ubordeaux.ao.keyboardadventure.controller.Controller;
 import fr.ubordeaux.ao.keyboardadventure.view.GameView;
 import fr.ubordeaux.ao.keyboardadventure.model.enemy.Enemy;
@@ -26,16 +42,25 @@ public final class Main {
     }
 
     private static void showScene() {
+
         Model model = new Model();
         GameView view = new GameView();
         Controller controller = new Controller(view, model);
         KeyboardController keyboardController = new KeyboardController(controller);
 
-        JTextArea area = new JTextArea();
-        area.addKeyListener(keyboardController);
-        view.getPanel().add(area);
+        view.getPanel().addKeyListener(keyboardController);
+        view.getPanel().setFocusable(true);
         model.addObserver(view);
-        System.out.println("Fait");
+
+        // Thread Model
+        Thread thread = new Thread(model::debugDonjon);
+        thread.start();
+
+        // Thread Controller
+        Thread thread_command = new Thread(BagOfCommands.INSTANCE);
+        thread_command.start();
+
+        // Thread main = View
     }
 }
 

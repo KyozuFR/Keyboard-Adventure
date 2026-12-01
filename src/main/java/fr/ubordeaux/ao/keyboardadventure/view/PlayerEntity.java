@@ -4,14 +4,38 @@ import fr.ubordeaux.ao.mazing.view.Orientation;
 import fr.ubordeaux.ao.mazing.view.entity.AnimatedEntity;
 import fr.ubordeaux.ao.mazing.view.sprite.AnimatedSprites;
 
-public class PlayerEntity extends AnimatedEntity {
+import java.awt.*;
 
-    // Properties :
+public class PlayerEntity extends GameEntity {
+
+    // Constants :
+    private final int HEALTHBAR_Y = -175;
 
     // Constructors :
-    public PlayerEntity() {
-        super(AnimatedSprites.CRUSADER_IDLE, Orientation.SOUTH_EAST, 4, 5, 0);
+    public PlayerEntity(int health) {
+        this(health, 5, 3, 0);
+    }
+
+    public PlayerEntity(int health, int xPosition, int yPosition, int zPosition) {
+        super(AnimatedSprites.CRUSADER_IDLE, health, xPosition, yPosition, zPosition);
+        setOrientation(Orientation.NORTH);
+        updateWord("");
     }
 
     // Methods :
+    public int getHealthbarY() {
+        return HEALTHBAR_Y;
+    }
+
+    public void setIdleAnimation() {
+        setSprite(AnimatedSprites.CRUSADER_IDLE);
+    }
+
+    public void setAttackAnimation() {
+        setSprite(AnimatedSprites.CRUSADER_ATTACK);
+    }
+
+    public void setHitAnimation() {
+        setSprite(AnimatedSprites.CRUSADER_HIT);
+    }
 }

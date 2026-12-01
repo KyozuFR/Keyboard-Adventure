@@ -1,15 +1,20 @@
 package fr.ubordeaux.ao.keyboardadventure.model;
 
+import fr.ubordeaux.ao.keyboardadventure.model.debuff.Debuff;
+
 public interface Entity {
 
     void attack(Entity entity);
 
     void hurt(int damage);
 
+    void reset();
+
     int getHealth();
 
-    /*
-     * Reset Entity health to his max
-     */
-    void reset();
+    boolean isAlive();
+
+    void die();
+
+    void addDebuff(Debuff debuff);
 }
