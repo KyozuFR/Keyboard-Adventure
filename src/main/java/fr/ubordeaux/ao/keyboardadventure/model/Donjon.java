@@ -10,12 +10,15 @@ import java.util.List;
 public class Donjon {
 
     // Properties :
+    private Subject subject;
     private Player player;
     private final List<Battle> battles;
     private int index;
 
+
     // Constructor
-    public Donjon(List<Battle> battles) {
+    public Donjon(Subject subject, List<Battle> battles) {
+        this.subject = subject;
         this.battles = battles;
         this.index = 0;
     }
@@ -27,7 +30,7 @@ public class Donjon {
     }
 
     public void run(Player player) {
-        Model.notifyStartDonjonObservers(player.getHealth());
+        subject.notifyStartDonjonObservers(player.getHealth());
         start(player);
         while (!isOver()) {
             Battle battle = getCurrentBattle();
@@ -36,12 +39,12 @@ public class Donjon {
             for(Enemy enemy : battle.getEnemies()) {
                 enemyInfos.add(new EnemyInfo(enemy.getHealth(), enemy.getWord(), enemy.getType()));
             }
-            Model.notifyStartBattleObservers(enemyInfos);
+            subject.notifyStartBattleObservers(enemyInfos);
 
             battle.run(player);
             nextBattle();
         }
-        Model.notifyEndDonjonObservers();
+        subject.notifyEndDonjonObservers();
     }
 
     public boolean isOver() {

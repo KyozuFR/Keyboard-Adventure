@@ -13,8 +13,11 @@ import java.util.List;
 
 public class Battle {
 
-    // Properties :
+    // Constants :
     private static final long PERIOD = 7; // Attack delay in s
+
+    // Properties :
+    private Subject subject;
     private Player player;
     private List<Enemy> enemies;
     private List<Enemy> enemiesWaitingRoom = new ArrayList<>();
@@ -22,8 +25,10 @@ public class Battle {
     private long prevDateTime;
     private boolean action;
 
+
     // Constructor :
-    public Battle(List<Enemy> enemies) {
+    public Battle(Subject subject, List<Enemy> enemies) {
+        this.subject = subject;
         this.enemies = enemies;
         this.clock = 0;
         this.prevDateTime = System.currentTimeMillis();
@@ -80,7 +85,7 @@ public class Battle {
             Enemy enemy = enemies.get(i);
             if(enemy.isAlive()) {
                 enemy.attack(player);
-                Model.notifyEnemyAttackObservers(i, player.getHealth());
+                subject.notifyEnemyAttackObservers(i, player.getHealth());
             }
         }
         enemiesAwake();
@@ -95,14 +100,14 @@ public class Battle {
             Enemy enemy = enemies.get(i);
             if(enemy.isAlive() && word.compareTo(enemy.getWord()) == 0) {
                 player.attack(enemy);
-                Model.notifyPlayerAttackObservers();
+                subject.notifyPlayerAttackObservers();
 
                 if(!enemy.isAlive()) {
-                    Model.notifyEnemyDeathObservers(i);
+                    subject.notifyEnemyDeathObservers(i);
                 }
                 else {
                     enemy.generateWord();
-                    Model.notifyEnemyHitObservers(i, enemy.getHealth(), enemy.getWord());
+                    subject.notifyEnemyHitObservers(i, enemy.getHealth(), enemy.getWord());
                 }
             }
         }
@@ -134,6 +139,6 @@ public class Battle {
 
         // Notify view
         EnemyInfo info = new EnemyInfo(enemy.getHealth(), enemy.getWord(), enemy.getType());
-        Model.notifyAddEnemiesObservers(List.of(info));
+        subject.notifyAddEnemiesObservers(List.of(info));
     }
 }
