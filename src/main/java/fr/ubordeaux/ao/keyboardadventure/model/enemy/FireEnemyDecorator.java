@@ -1,7 +1,7 @@
 package fr.ubordeaux.ao.keyboardadventure.model.enemy;
 
-import fr.ubordeaux.ao.keyboardadventure.model.Battle;
 import fr.ubordeaux.ao.keyboardadventure.model.Entity;
+import fr.ubordeaux.ao.keyboardadventure.utils.EnemyType;
 
 public class FireEnemyDecorator extends EnemyDecorator{
     EnemyBuilder Builder;
@@ -17,7 +17,11 @@ public class FireEnemyDecorator extends EnemyDecorator{
 
     @Override 
     public void attack(Entity entity){
-      this.getBattle().addProjectile(Builder.fireBall(entity).build());
-      System.out.println("fireBall Created");
+      getBattle().addEnemy(new Projectile());
+    }
+
+    @Override
+    public EnemyType getType() {
+        return EnemyType.FIRE;
     }
 }

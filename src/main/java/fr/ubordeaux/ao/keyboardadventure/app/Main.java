@@ -1,18 +1,6 @@
 package fr.ubordeaux.ao.keyboardadventure.app;
-import fr.ubordeaux.ao.keyboardadventure.model.Battle;
-import fr.ubordeaux.ao.keyboardadventure.model.Donjon;
-import fr.ubordeaux.ao.keyboardadventure.model.Player;
-import fr.ubordeaux.ao.keyboardadventure.model.enemy.Enemy;
-import fr.ubordeaux.ao.keyboardadventure.model.enemy.EnemyBuilder;
-
 
 import javax.swing.SwingUtilities;
-
-
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
-import java.util.Arrays;
-import java.util.List;
 
 import fr.ubordeaux.ao.keyboardadventure.controller.BagOfCommands;
 import fr.ubordeaux.ao.keyboardadventure.controller.Controller;
@@ -32,9 +20,6 @@ import fr.ubordeaux.ao.keyboardadventure.model.Model;
 import javax.swing.*;
 import javax.swing.SwingUtilities;
 
-/**
- * Exemple minimal : un sol en pierre et un personnage animé.
- */
 public final class Main {
 
     public static void main(String[] args) {

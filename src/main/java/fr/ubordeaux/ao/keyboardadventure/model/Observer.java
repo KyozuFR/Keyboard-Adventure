@@ -1,6 +1,6 @@
 package fr.ubordeaux.ao.keyboardadventure.model;
 
-import fr.ubordeaux.ao.keyboardadventure.view.EnemyInfo;
+import fr.ubordeaux.ao.keyboardadventure.utils.EnemyInfo;
 
 import java.util.List;
 
@@ -22,4 +22,6 @@ public interface Observer {
     void updatePlayerAttack();
 
     void updateWord(String word);
+
+    void updateAddEnemies(List<EnemyInfo> infos);
 }

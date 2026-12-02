@@ -9,6 +9,7 @@ import java.util.List;
 
 import fr.ubordeaux.ao.keyboardadventure.model.Battle;
 import fr.ubordeaux.ao.keyboardadventure.model.EntityConcrete;
+import fr.ubordeaux.ao.keyboardadventure.utils.EnemyType;
 
 public class ConcreteEnemy extends EntityConcrete implements Enemy {
 
@@ -58,5 +59,10 @@ public class ConcreteEnemy extends EntityConcrete implements Enemy {
     @Override
     public Battle getBattle(){
         return this.battle;
+    }
+
+    @Override
+    public EnemyType getType() {
+        return EnemyType.NORMAL;
     }
 }

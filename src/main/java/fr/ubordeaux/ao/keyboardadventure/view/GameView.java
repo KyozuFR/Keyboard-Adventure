@@ -1,25 +1,16 @@
 package fr.ubordeaux.ao.keyboardadventure.view;
 
 import fr.ubordeaux.ao.keyboardadventure.model.Observer;
-import fr.ubordeaux.ao.keyboardadventure.model.enemy.Enemy;
+import fr.ubordeaux.ao.keyboardadventure.utils.EnemyInfo;
 import fr.ubordeaux.ao.mazing.Scene;
 import fr.ubordeaux.ao.mazing.view.Orientation;
-import fr.ubordeaux.ao.mazing.view.Point;
-import fr.ubordeaux.ao.mazing.view.entity.AnimatedEntity;
 import fr.ubordeaux.ao.mazing.view.entity.FloorTile;
-import fr.ubordeaux.ao.mazing.view.renderer.IsometricRenderer;
-import fr.ubordeaux.ao.mazing.view.sprite.AnimatedSprites;
 import fr.ubordeaux.ao.mazing.view.sprite.IsometricSprites;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ComponentAdapter;
-import java.awt.event.ComponentEvent;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.TimeUnit;
 
 public class GameView extends View implements Observer {
 
@@ -29,7 +20,6 @@ public class GameView extends View implements Observer {
     private static final int SCENE_SIZE = 10;
     private static final int ZOOM = 1;
     private static final boolean DEBUG = true;
-    private static JFrame window;
     private static final String END_DONJON_LABEL = "Donjon terminé !";
     private static final String END_DONJON_BUTTON = "Retour au hub";
 
@@ -38,6 +28,7 @@ public class GameView extends View implements Observer {
     private final Scene scene;
     private PlayerEntity player;
     private final List<EnemyEntity> enemies;
+
 
     // Constructors :
     public GameView() {
@@ -73,14 +64,6 @@ public class GameView extends View implements Observer {
         return scene.getPanel();
     }
 
-    public void sleep(int ms) {
-        try {
-            TimeUnit.MILLISECONDS.sleep(ms);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-    }
-
     @Override
     public void update() {
         // TODO
@@ -94,20 +77,21 @@ public class GameView extends View implements Observer {
     }
 
     private void addEnemies(List<EnemyInfo> enemyInfos) {
-        for(int i = 0; i < enemyInfos.size(); i++) {
 
-            EnemyInfo info = enemyInfos.get(i);
-            EnemyEntity entity = new EnemyEntity(info.getHealth(), 4+i, 12, 0);
+        for(EnemyInfo info : enemyInfos) {
+
+            EnemyEntity entity;
+            switch (info.getType()) {
+                case FIREBALL -> entity = new ProjectileEntity(4 + enemies.size(), 12, 0);
+                case FIRE -> entity = new EnemyEntity(info.getHealth(), 4 + enemies.size(), 12, 0, new Color(255, 0, 0, 100));
+                default -> entity = new EnemyEntity(info.getHealth(), 4 + enemies.size(), 12, 0);
+            }
             entity.updateWord(info.getWord());
-            entity.setScale(info.getScale());
 
             scene.addRenderable(entity);
             enemies.add(entity);
 
-            for(int j = 0; j < 24; j++) {
-                entity.moveInDirection(0, -0.25);
-                sleep(50);
-            }
+            entity.moveAnimated(0, -6);
         }
     }
 
@@ -124,8 +108,7 @@ public class GameView extends View implements Observer {
         entity.setDeathAnimation();
         sleep(500);
 
-        // On remove la spider
-        // enemies.remove(entity);
+        // We remove spider but only on the scene
         scene.removeRenderable(entity);
     }
 
@@ -149,16 +132,17 @@ public class GameView extends View implements Observer {
         scene.removeRenderable(this.player);
         cleanEntity();
 
-        // Display end menu :
+        // Display end menu
         JPanel panel = getPanel();
+
         // Label
         Label label = new Label(END_DONJON_LABEL, 50);
-        label.setBounds((WINDOW_WIDTH - 500) / 2, 200, 500, 100);
+        label.setBounds((WINDOW_WIDTH - 500) / 2, 300, 500, 100);
         panel.add(label);
 
         // Bouton return to hub:
         JButton button = new JButton(END_DONJON_BUTTON);
-        button.setBounds((WINDOW_WIDTH - 500) / 2, 350, 500, 50);
+        button.setBounds((WINDOW_WIDTH - 500) / 2, 450, 500, 50);
         panel.add(button);
     }
 
@@ -168,9 +152,17 @@ public class GameView extends View implements Observer {
         entity.setAttackAnimation();
         player.setHitAnimation();
         player.updateHealth(newHealth);
+
         sleep(500);
-        entity.setWalkAnimation();
+
         player.setIdleAnimation();
+
+        // Remove entity if it is a fireball
+        if(entity instanceof ProjectileEntity) {
+            scene.removeRenderable(entity);
+            return;
+        }
+        entity.setWalkAnimation();
     }
 
     @Override
@@ -183,5 +175,10 @@ public class GameView extends View implements Observer {
     @Override
     public void updateWord(String word) {
         player.updateWord(word);
+    }
+
+    @Override
+    public void updateAddEnemies(List<EnemyInfo> infos) {
+        addEnemies(infos);
     }
 }

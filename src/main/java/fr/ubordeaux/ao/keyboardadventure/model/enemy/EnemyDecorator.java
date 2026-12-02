@@ -3,8 +3,9 @@ package fr.ubordeaux.ao.keyboardadventure.model.enemy;
 import fr.ubordeaux.ao.keyboardadventure.model.Battle;
 import fr.ubordeaux.ao.keyboardadventure.model.Entity;
 import fr.ubordeaux.ao.keyboardadventure.model.debuff.Debuff;
+import fr.ubordeaux.ao.keyboardadventure.utils.EnemyType;
 
-abstract class EnemyDecorator implements Enemy {
+public abstract class EnemyDecorator implements Enemy {
 
     // Properties :
     private final Enemy enemyDecorator;
@@ -68,5 +69,10 @@ abstract class EnemyDecorator implements Enemy {
     @Override
     public void generateWord(){
         enemyDecorator.generateWord();
+    }
+
+    @Override
+    public EnemyType getType() {
+        return enemyDecorator.getType();
     }
 }
