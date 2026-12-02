@@ -6,10 +6,11 @@ import fr.ubordeaux.ao.mazing.Scene;
 import fr.ubordeaux.ao.mazing.view.Orientation;
 import fr.ubordeaux.ao.mazing.view.entity.FloorTile;
 import fr.ubordeaux.ao.mazing.view.sprite.IsometricSprites;
+import fr.ubordeaux.ao.mazing.view.Point;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.ArrayList;
+import java.util.*;
 import java.util.List;
 
 public class GameView extends View implements Observer {
@@ -22,12 +23,15 @@ public class GameView extends View implements Observer {
     private static final boolean DEBUG = true;
     private static final String END_DONJON_LABEL = "Donjon terminé !";
     private static final String END_DONJON_BUTTON = "Retour au hub";
+    private static final int OFFSET_ENEMY_X = 3;
+    private static final int OFFSET_ENEMY_Y = 12;
 
 
     // Properties :
     private final Scene scene;
     private PlayerEntity player;
     private final List<EnemyEntity> enemies;
+    private final BitSet enemyPositions;
 
 
     // Constructors :
@@ -44,18 +48,16 @@ public class GameView extends View implements Observer {
 
         // Enemies :
         this.enemies = new ArrayList<>();
+        this.enemyPositions = new BitSet();
     }
 
 
     // Methods :
     private void floor(){
-        // Ajout du sol.
+        // Add of floor on the scene
         for (int x = 0; x < SCENE_SIZE; x++) {
             for (int y = 0; y < SCENE_SIZE; y++) {
-                scene.addRenderable(new FloorTile(
-                        IsometricSprites.STONE,
-                        Orientation.NORTH,
-                        x, y, 0));
+                scene.addRenderable(new FloorTile(IsometricSprites.STONE, Orientation.NORTH, x, y, 0));
             }
         }
     }
@@ -70,10 +72,23 @@ public class GameView extends View implements Observer {
     }
 
     private void cleanEntity() {
+
+        // Remove all renderable on the scene
         for(EnemyEntity entity : enemies) {
             scene.removeRenderable(entity);
         }
+
+        // Remove all entity on our array
         enemies.clear();
+
+        // Clear all positions
+        enemyPositions.clear();
+    }
+
+    private Point computePosition() {
+        int i = enemyPositions.nextClearBit(OFFSET_ENEMY_X);
+        enemyPositions.set(i);
+        return new Point(i, OFFSET_ENEMY_Y);
     }
 
     private void addEnemies(List<EnemyInfo> enemyInfos) {
@@ -81,10 +96,12 @@ public class GameView extends View implements Observer {
         for(EnemyInfo info : enemyInfos) {
 
             EnemyEntity entity;
+            Point pos = computePosition();
+
             switch (info.getType()) {
-                case FIREBALL -> entity = new ProjectileEntity(4 + enemies.size(), 12, 0);
-                case FIRE -> entity = new EnemyEntity(info.getHealth(), 4 + enemies.size(), 12, 0, new Color(255, 0, 0, 100));
-                default -> entity = new EnemyEntity(info.getHealth(), 4 + enemies.size(), 12, 0);
+                case FIREBALL -> entity = new ProjectileEntity(pos.x(), pos.y(), 0);
+                case FIRE -> entity = new EnemyEntity(info.getHealth(), pos.x(), pos.y(), 0, new Color(255, 0, 0, 100));
+                default -> entity = new EnemyEntity(info.getHealth(), pos.x(), pos.y(), 0);
             }
             entity.updateWord(info.getWord());
 
@@ -108,8 +125,9 @@ public class GameView extends View implements Observer {
         entity.setDeathAnimation();
         sleep(500);
 
-        // We remove spider but only on the scene
+        // We remove spider but only on the scene and position
         scene.removeRenderable(entity);
+        enemyPositions.clear(entity.getX());
     }
 
     @Override
