@@ -1,6 +1,6 @@
 package fr.ubordeaux.ao.keyboardadventure.model;
 
-import fr.ubordeaux.ao.keyboardadventure.view.EnemyInfo;
+import fr.ubordeaux.ao.keyboardadventure.utils.EnemyInfo;
 
 import java.util.List;
 

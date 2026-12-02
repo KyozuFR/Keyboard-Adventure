@@ -1,11 +1,9 @@
 package fr.ubordeaux.ao.keyboardadventure.model.enemy;
 
-import java.util.Timer;
-import java.util.TimerTask;
-
-import fr.ubordeaux.ao.keyboardadventure.model.EntityConcrete;
 import fr.ubordeaux.ao.keyboardadventure.model.debuff.FireDebuff;
 import fr.ubordeaux.ao.keyboardadventure.model.Entity;
+import fr.ubordeaux.ao.keyboardadventure.utils.EnemyType;
+
 public class Projectile extends ConcreteEnemy {
 
     // Constants :

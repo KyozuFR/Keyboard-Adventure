@@ -1,12 +1,7 @@
 package fr.ubordeaux.ao.keyboardadventure.model;
 
 import fr.ubordeaux.ao.keyboardadventure.model.enemy.Enemy;
-import fr.ubordeaux.ao.keyboardadventure.model.enemy.EnemyType;
-import fr.ubordeaux.ao.keyboardadventure.model.enemy.Projectile;
-import fr.ubordeaux.ao.keyboardadventure.view.EnemyEntity;
-import fr.ubordeaux.ao.keyboardadventure.view.EnemyInfo;
-import fr.ubordeaux.ao.mazing.view.entity.AnimatedEntity;
-import fr.ubordeaux.ao.mazing.view.sprite.AnimatedSprites;
+import fr.ubordeaux.ao.keyboardadventure.utils.EnemyInfo;
 
 import java.util.ArrayList;
 import java.util.List;

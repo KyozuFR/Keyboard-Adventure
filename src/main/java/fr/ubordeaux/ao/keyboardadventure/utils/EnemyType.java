@@ -1,4 +1,4 @@
-package fr.ubordeaux.ao.keyboardadventure.model.enemy;
+package fr.ubordeaux.ao.keyboardadventure.utils;
 
 public enum EnemyType {
     NORMAL,

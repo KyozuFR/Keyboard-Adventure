@@ -1,6 +1,4 @@
-package fr.ubordeaux.ao.keyboardadventure.view;
-
-import fr.ubordeaux.ao.keyboardadventure.model.enemy.EnemyType;
+package fr.ubordeaux.ao.keyboardadventure.utils;
 
 public class EnemyInfo {
 

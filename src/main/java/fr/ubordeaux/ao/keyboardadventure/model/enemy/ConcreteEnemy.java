@@ -9,7 +9,7 @@ import java.util.List;
 
 import fr.ubordeaux.ao.keyboardadventure.model.Battle;
 import fr.ubordeaux.ao.keyboardadventure.model.EntityConcrete;
-import fr.ubordeaux.ao.keyboardadventure.view.EnemyEntity;
+import fr.ubordeaux.ao.keyboardadventure.utils.EnemyType;
 
 public class ConcreteEnemy extends EntityConcrete implements Enemy {
 

@@ -1,26 +1,16 @@
 package fr.ubordeaux.ao.keyboardadventure.view;
 
 import fr.ubordeaux.ao.keyboardadventure.model.Observer;
-import fr.ubordeaux.ao.keyboardadventure.model.enemy.Enemy;
-import fr.ubordeaux.ao.keyboardadventure.model.enemy.EnemyType;
+import fr.ubordeaux.ao.keyboardadventure.utils.EnemyInfo;
 import fr.ubordeaux.ao.mazing.Scene;
 import fr.ubordeaux.ao.mazing.view.Orientation;
-import fr.ubordeaux.ao.mazing.view.Point;
-import fr.ubordeaux.ao.mazing.view.entity.AnimatedEntity;
 import fr.ubordeaux.ao.mazing.view.entity.FloorTile;
-import fr.ubordeaux.ao.mazing.view.renderer.IsometricRenderer;
-import fr.ubordeaux.ao.mazing.view.sprite.AnimatedSprites;
 import fr.ubordeaux.ao.mazing.view.sprite.IsometricSprites;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ComponentAdapter;
-import java.awt.event.ComponentEvent;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.TimeUnit;
 
 public class GameView extends View implements Observer {
 

@@ -3,6 +3,7 @@ package fr.ubordeaux.ao.keyboardadventure.model.enemy;
 import fr.ubordeaux.ao.keyboardadventure.model.Battle;
 import fr.ubordeaux.ao.keyboardadventure.model.Entity;
 import fr.ubordeaux.ao.keyboardadventure.model.debuff.Debuff;
+import fr.ubordeaux.ao.keyboardadventure.utils.EnemyType;
 
 public abstract class EnemyDecorator implements Enemy {
 
