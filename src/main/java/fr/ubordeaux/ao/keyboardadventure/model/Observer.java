@@ -6,6 +6,7 @@ import fr.ubordeaux.ao.keyboardadventure.utils.EnemyInfo;
 import java.util.List;
 
 public interface Observer {
+
     void update();
 
     void updateStartDonjon(DonjonType type, int playerHealth);

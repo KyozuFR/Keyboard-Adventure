@@ -31,6 +31,11 @@ public class Battle {
     }
 
     // Methods :
+
+    /**
+     * Run the battle
+     * @param player the player of the battle
+     */
     public void run(Player player) {
         this.player = player;
         start();
@@ -39,7 +44,10 @@ public class Battle {
         }
     }
 
-    public void start() {
+    /**
+     * Reset all battle properties. Must be call before each run.
+     */
+    private void start() {
         // Restore enemies health
         for(Enemy enemy : enemies) {
             enemy.setBattle(this);
@@ -51,6 +59,10 @@ public class Battle {
         prevDateTime = System.currentTimeMillis();
     }
 
+    /**
+     * Compute if battle is over
+     * @return true if battle is over
+     */
     public boolean isOver() {
 
         // Condition de défaite (le joueur est vaincu)
@@ -69,13 +81,18 @@ public class Battle {
         return count == enemies.size();
     }
 
+    /**
+     * Awake all enemies wich are waiting to be added.
+     */
     private void enemiesAwake() {
-        // We awake all enemies which wait to be added
         enemies.addAll(enemiesWaitingRoom);
         enemiesWaitingRoom.clear();
     }
 
-    public void enemiesAttack() {
+    /**
+     * Make all enemies attack the player.
+     */
+    private void enemiesAttack() {
         for (int i = 0; i < enemies.size(); i++) {
             Enemy enemy = enemies.get(i);
             if(enemy.isAlive()) {
@@ -86,6 +103,9 @@ public class Battle {
         enemiesAwake();
     }
 
+    /**
+     * Submit the word of player to attack enemies.
+     */
     public void playerSubmit() {
         action = true;
         String word = player.submitWord();
@@ -109,7 +129,10 @@ public class Battle {
         action = false;
     }
 
-    public void processClock() {
+    /**
+     * Process timer of enemies for the battle.
+     */
+    private void processClock() {
         long currentDateTime = System.currentTimeMillis();
         clock += currentDateTime - prevDateTime;
         prevDateTime = currentDateTime;
@@ -120,14 +143,18 @@ public class Battle {
         }
     }
 
-    public int countEnemy() {
-        return enemies.size();
-    }
-
+    /**
+     * Get enemies of the battle.
+     * @return a list of enemies
+     */
     public List<Enemy> getEnemies() {
         return enemies;
     }
 
+    /**
+     * Add an enemy in the battle.
+     * @param enemy the enemy to be added.
+     */
     public void addEnemy(Enemy enemy) {
         enemy.setBattle(this);
         enemiesWaitingRoom.add(enemy);

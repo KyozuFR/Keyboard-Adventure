@@ -76,6 +76,10 @@ public class Model implements Subject {
         return new Donjon(this, battles);
     }
 
+    /**
+     * Start a donjon
+     * @param type The type of the donjon to be start
+     */
     public void startDonjon(DonjonType type) {
 
         switch (type) {
@@ -90,6 +94,9 @@ public class Model implements Subject {
         donjon.run(player);
     }
 
+    /**
+     * Make player of the donjon submit word.
+     */
     public void submitWord() {
         if(!donjon.isOver()) {
             donjon.getCurrentBattle().playerSubmit();
@@ -97,13 +104,20 @@ public class Model implements Subject {
         }
     }
 
-    public void typeChar(char c) {
+    /**
+     * Make player type a character.
+     * @param ch the character typed.
+     */
+    public void typeChar(char ch) {
         if(!donjon.isOver()) {
-            player.writeChar(c);
+            player.writeChar(ch);
             notifyWordObservers();
         }
     }
 
+    /**
+     * Make player erase the last character.
+     */
     public void eraseChar() {
         player.eraseChar();
         notifyWordObservers();

@@ -23,11 +23,19 @@ public class Donjon {
     }
 
     // Methods :
+
+    /**
+     * Prepare donjon to be run. Must be call before each run.
+     */
     public void start(Player player) {
         this.player = player;
         this.index = 0;
     }
 
+    /**
+     * Run the donjon
+     * @param player the player of the donjon
+     */
     public void run(Player player) {
         start(player);
         while (!isOver()) {
@@ -45,19 +53,26 @@ public class Donjon {
         subject.notifyEndDonjonObservers();
     }
 
+    /**
+     * Compute if donjon is over
+     * @return true if donjon is over
+     */
     public boolean isOver() {
         return !player.isAlive() || battles.size() == index;
     }
 
-    public void nextBattle() {
+    /**
+     * Prepare next battle of the donjon.
+     */
+    private void nextBattle() {
         index++;
     }
 
+    /**
+     * Get the current battle of the donjon.
+     * @return the current battle
+     */
     public Battle getCurrentBattle() {
         return battles.get(index);
-    }
-
-    public Player getPlayer() {
-        return player;
     }
 }

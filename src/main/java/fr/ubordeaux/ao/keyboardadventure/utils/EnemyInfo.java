@@ -1,5 +1,7 @@
 package fr.ubordeaux.ao.keyboardadventure.utils;
 
+import fr.ubordeaux.ao.mazing.Scene;
+
 public class EnemyInfo {
 
     // Properties :
