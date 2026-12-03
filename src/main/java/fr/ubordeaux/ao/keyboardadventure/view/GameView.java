@@ -7,6 +7,7 @@ import fr.ubordeaux.ao.mazing.view.Orientation;
 import fr.ubordeaux.ao.mazing.view.entity.FloorTile;
 import fr.ubordeaux.ao.mazing.view.sprite.IsometricSprites;
 import fr.ubordeaux.ao.mazing.view.Point;
+import fr.ubordeaux.ao.mazing.view.sprite.Sprite;
 
 import javax.swing.*;
 import java.awt.*;
@@ -39,7 +40,7 @@ public class GameView extends View implements Observer {
         this.scene = new Scene(WINDOW_WIDTH, WINDOW_HEIGHT, SCENE_SIZE, SCENE_SIZE);
         scene.setDebug(DEBUG);
         getPanel().setLayout(null);
-        floor();
+        setDecor(IsometricSprites.STONE, IsometricSprites.BARREL);
 
         // Player :
         scene.startAnimation(24);
@@ -53,12 +54,24 @@ public class GameView extends View implements Observer {
 
 
     // Methods :
-    private void floor(){
-        // Add of floor on the scene
-        for (int x = 0; x < SCENE_SIZE; x++) {
-            for (int y = 0; y < SCENE_SIZE; y++) {
-                scene.addRenderable(new FloorTile(IsometricSprites.STONE, Orientation.NORTH, x, y, 0));
+    private void setDecor(Sprite floor, Sprite object) {
+        for(int x = 0; x < SCENE_SIZE; x++) {
+            for(int y = 0; y < SCENE_SIZE; y++) {
+                scene.addRenderable(new FloorTile(floor, Orientation.NORTH, x, y, 0));
             }
+        }
+
+        List<Point> points = new ArrayList<>();
+        points.add(new Point(1, 4));
+        points.add(new Point(2, 5));
+        points.add(new Point(4, 1));
+        points.add(new Point(5, 1));
+        points.add(new Point(8, 4));
+        points.add(new Point(8, 5));
+        points.add(new Point(9, 5));
+
+        for(Point p : points) {
+            scene.addRenderable(new FloorTile(object, Orientation.NORTH, p.x(), p.y(), 0));
         }
     }
 
