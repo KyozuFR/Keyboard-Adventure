@@ -2,7 +2,7 @@ package fr.ubordeaux.ao.keyboardadventure.view;
 
 import java.util.concurrent.TimeUnit;
 
-public class View {
+public abstract class View {
 
     public static void sleep(int ms) {
         try {
@@ -11,5 +11,9 @@ public class View {
             throw new RuntimeException(e);
         }
     }
+
+    public abstract boolean isRunning();
+
+
 
 }

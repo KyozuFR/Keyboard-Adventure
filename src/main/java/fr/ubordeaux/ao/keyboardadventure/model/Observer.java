@@ -1,5 +1,6 @@
 package fr.ubordeaux.ao.keyboardadventure.model;
 
+import fr.ubordeaux.ao.keyboardadventure.utils.DonjonType;
 import fr.ubordeaux.ao.keyboardadventure.utils.EnemyInfo;
 
 import java.util.List;
@@ -7,11 +8,11 @@ import java.util.List;
 public interface Observer {
     void update();
 
-    void updateStartBattle(List<EnemyInfo> enemyInfos);
-
-    void updateStartDonjon(int playerHealth);
+    void updateStartDonjon(DonjonType type, int playerHealth);
 
     void updateEndDonjon();
+
+    void updateStartBattle(List<EnemyInfo> enemyInfos);
 
     void updateEnemyDeath(int index);
 

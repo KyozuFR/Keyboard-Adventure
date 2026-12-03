@@ -4,21 +4,10 @@ import javax.swing.SwingUtilities;
 
 import fr.ubordeaux.ao.keyboardadventure.controller.BagOfCommands;
 import fr.ubordeaux.ao.keyboardadventure.controller.Controller;
-import fr.ubordeaux.ao.keyboardadventure.view.GameView;
-import fr.ubordeaux.ao.keyboardadventure.model.enemy.Enemy;
-import fr.ubordeaux.ao.keyboardadventure.model.enemy.EnemyBuilder;
-import fr.ubordeaux.ao.mazing.Scene;
-import fr.ubordeaux.ao.mazing.view.Orientation;
-import fr.ubordeaux.ao.mazing.view.entity.AnimatedEntity;
-import fr.ubordeaux.ao.mazing.view.entity.Entity;
-import fr.ubordeaux.ao.mazing.view.entity.FloorTile;
-import fr.ubordeaux.ao.mazing.view.sprite.AnimatedSprites;
-import fr.ubordeaux.ao.mazing.view.sprite.IsometricSprites;
 import fr.ubordeaux.ao.keyboardadventure.controller.KeyboardController;
+import fr.ubordeaux.ao.keyboardadventure.utils.DonjonType;
 import fr.ubordeaux.ao.keyboardadventure.model.Model;
-
-import javax.swing.*;
-import javax.swing.SwingUtilities;
+import fr.ubordeaux.ao.keyboardadventure.view.GameView;
 
 public final class Main {
 
@@ -38,7 +27,9 @@ public final class Main {
         model.addObserver(view);
 
         // Thread Model
-        Thread thread = new Thread(model::debugDonjon);
+        Thread thread = new Thread(() -> {
+            model.startDonjon(DonjonType.NORMAL);
+        });
         thread.start();
 
         // Thread Controller

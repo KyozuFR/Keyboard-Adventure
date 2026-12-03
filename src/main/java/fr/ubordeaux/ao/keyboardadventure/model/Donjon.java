@@ -29,7 +29,6 @@ public class Donjon {
     }
 
     public void run(Player player) {
-        subject.notifyStartDonjonObservers(player.getHealth());
         start(player);
         while (!isOver()) {
             Battle battle = getCurrentBattle();
@@ -38,8 +37,8 @@ public class Donjon {
             for(Enemy enemy : battle.getEnemies()) {
                 enemyInfos.add(new EnemyInfo(enemy.getHealth(), enemy.getWord(), enemy.getType()));
             }
-            subject.notifyStartBattleObservers(enemyInfos);
 
+            subject.notifyStartBattleObservers(enemyInfos);
             battle.run(player);
             nextBattle();
         }

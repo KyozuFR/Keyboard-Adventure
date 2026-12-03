@@ -1,15 +1,18 @@
 package fr.ubordeaux.ao.keyboardadventure.view;
 
+import fr.ubordeaux.ao.keyboardadventure.utils.DonjonType;
 import fr.ubordeaux.ao.keyboardadventure.model.Observer;
 import fr.ubordeaux.ao.keyboardadventure.utils.EnemyInfo;
 import fr.ubordeaux.ao.mazing.Scene;
 import fr.ubordeaux.ao.mazing.view.Orientation;
 import fr.ubordeaux.ao.mazing.view.entity.FloorTile;
 import fr.ubordeaux.ao.mazing.view.sprite.IsometricSprites;
+import fr.ubordeaux.ao.mazing.view.Point;
+import fr.ubordeaux.ao.mazing.view.sprite.Sprite;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.ArrayList;
+import java.util.*;
 import java.util.List;
 
 public class GameView extends View implements Observer {
@@ -22,20 +25,25 @@ public class GameView extends View implements Observer {
     private static final boolean DEBUG = true;
     private static final String END_DONJON_LABEL = "Donjon terminé !";
     private static final String END_DONJON_BUTTON = "Retour au hub";
+    private static final int OFFSET_ENEMY_X = 3;
+    private static final int OFFSET_ENEMY_Y = 12;
 
 
     // Properties :
     private final Scene scene;
     private PlayerEntity player;
     private final List<EnemyEntity> enemies;
+    private final BitSet enemyPositions;
+    private boolean running;
 
 
     // Constructors :
     public GameView() {
+        this.running = false;
         this.scene = new Scene(WINDOW_WIDTH, WINDOW_HEIGHT, SCENE_SIZE, SCENE_SIZE);
         scene.setDebug(DEBUG);
         getPanel().setLayout(null);
-        floor();
+        paintDonjon(DonjonType.NORMAL);
 
         // Player :
         scene.startAnimation(24);
@@ -44,19 +52,46 @@ public class GameView extends View implements Observer {
 
         // Enemies :
         this.enemies = new ArrayList<>();
+        this.enemyPositions = new BitSet();
     }
 
 
     // Methods :
-    private void floor(){
-        // Ajout du sol.
-        for (int x = 0; x < SCENE_SIZE; x++) {
-            for (int y = 0; y < SCENE_SIZE; y++) {
-                scene.addRenderable(new FloorTile(
-                        IsometricSprites.STONE,
-                        Orientation.NORTH,
-                        x, y, 0));
+    @Override
+    public boolean isRunning() {
+        return running;
+    }
+
+    private void paintDonjon(DonjonType type) {
+        scene.clearRenderables();
+        switch (type) {
+            case NORMAL -> paintDecor(IsometricSprites.STONE, IsometricSprites.BARREL);
+            case FIRE -> paintDecor(IsometricSprites.STONE, IsometricSprites.CHAIR);
+            case SNOW -> paintDecor(IsometricSprites.STONE, IsometricSprites.CHEST_CLOSED);
+            case JUNGLE -> paintDecor(IsometricSprites.DIRT, IsometricSprites.WOODEN_PILE);
+            default -> throw new IllegalArgumentException("Invalid DonjonType");
+        }
+    }
+
+
+    private void paintDecor(Sprite floor, Sprite object) {
+        for(int x = 0; x < SCENE_SIZE; x++) {
+            for(int y = 0; y < SCENE_SIZE; y++) {
+                scene.addRenderable(new FloorTile(floor, Orientation.NORTH, x, y, 0));
             }
+        }
+
+        List<Point> points = new ArrayList<>();
+        points.add(new Point(1, 4));
+        points.add(new Point(2, 5));
+        points.add(new Point(4, 1));
+        points.add(new Point(5, 1));
+        points.add(new Point(8, 4));
+        points.add(new Point(8, 5));
+        points.add(new Point(9, 5));
+
+        for(Point p : points) {
+            scene.addRenderable(new FloorTile(object, Orientation.NORTH, p.x(), p.y(), 0));
         }
     }
 
@@ -70,10 +105,23 @@ public class GameView extends View implements Observer {
     }
 
     private void cleanEntity() {
+
+        // Remove all renderable on the scene
         for(EnemyEntity entity : enemies) {
             scene.removeRenderable(entity);
         }
+
+        // Remove all entity on our array
         enemies.clear();
+
+        // Clear all positions
+        enemyPositions.clear();
+    }
+
+    private Point computePosition() {
+        int i = enemyPositions.nextClearBit(OFFSET_ENEMY_X);
+        enemyPositions.set(i);
+        return new Point(i, OFFSET_ENEMY_Y);
     }
 
     private void addEnemies(List<EnemyInfo> enemyInfos) {
@@ -81,24 +129,36 @@ public class GameView extends View implements Observer {
         for(EnemyInfo info : enemyInfos) {
 
             EnemyEntity entity;
+            Point pos = computePosition();
+
             switch (info.getType()) {
-                case FIREBALL -> entity = new ProjectileEntity(4 + enemies.size(), 12, 0);
-                case FIRE -> entity = new EnemyEntity(info.getHealth(), 4 + enemies.size(), 12, 0, new Color(255, 0, 0, 100));
-                default -> entity = new EnemyEntity(info.getHealth(), 4 + enemies.size(), 12, 0);
+                case NORMAL -> entity = new EnemyEntity(info.getHealth(), pos.x(), pos.y(), 0);
+                case FIREBALL -> entity = new ProjectileEntity(pos.x(), pos.y(), 0);
+                case FIRE -> entity = new EnemyEntity(info.getHealth(), pos.x(), pos.y(), 0, new Color(255, 0, 0, 100));
+                case SNOW -> entity = new EnemyEntity(info.getHealth(), pos.x(), pos.y(), 0, new Color(0, 255, 255, 100));
+                case JUNGLE -> entity = new EnemyEntity(info.getHealth(), pos.x(), pos.y(), 0, new Color(0, 255, 0, 100));
+
+                case BOSS -> {
+                    entity = new EnemyEntity(info.getHealth(), pos.x(), pos.y(), 0);
+                    entity.setScale(2);
+                }
+
+                default -> throw new IllegalArgumentException("Invalid type");
             }
             entity.updateWord(info.getWord());
 
             scene.addRenderable(entity);
             enemies.add(entity);
-
             entity.moveAnimated(0, -6);
         }
     }
 
     @Override
     public void updateStartBattle(List<EnemyInfo> enemyInfos) {
+        running = false;
         cleanEntity();
         addEnemies(enemyInfos);
+        running = true;
     }
 
     @Override
@@ -108,8 +168,9 @@ public class GameView extends View implements Observer {
         entity.setDeathAnimation();
         sleep(500);
 
-        // We remove spider but only on the scene
+        // We remove spider but only on the scene and position
         scene.removeRenderable(entity);
+        enemyPositions.clear(entity.getX());
     }
 
     @Override
@@ -120,7 +181,8 @@ public class GameView extends View implements Observer {
     }
 
     @Override
-    public void updateStartDonjon(int playerHealth) {
+    public void updateStartDonjon(DonjonType type, int playerHealth) {
+        paintDonjon(type);
         this.player = new PlayerEntity(playerHealth);
         scene.addRenderable(player);
     }

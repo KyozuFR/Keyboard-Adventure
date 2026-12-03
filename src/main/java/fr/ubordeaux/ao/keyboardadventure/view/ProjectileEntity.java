@@ -11,7 +11,7 @@ public class ProjectileEntity extends EnemyEntity {
 
     public ProjectileEntity(int xPosition, int yPosition, int zPosition) {
         super(1, xPosition, yPosition, zPosition);
-        setScale(0.5);
+        setScale(0.75);
     }
 
     // Methods :
