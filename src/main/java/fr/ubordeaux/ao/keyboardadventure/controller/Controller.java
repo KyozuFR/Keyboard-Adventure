@@ -19,24 +19,26 @@ public class Controller {
 
     // Methods :
     public void submitWord() {
-        commands.add(() -> {
-            model.submitWord();
-        });
+        if(view.isRunning()) {
+            commands.add(() -> {
+                model.submitWord();
+            });
+        }
     }
 
     public void typeChar(char c) {
-        commands.add(() -> {
-            model.typeChar(c);
-        });
+        if(view.isRunning()) {
+            commands.add(() -> {
+                model.typeChar(c);
+            });
+        }
     }
 
     public void eraseChar() {
-        commands.add(() -> {
-            model.eraseChar();
-        });
-    }
-
-    public void executeAll() {
-        commands.executeAll();
+        if(view.isRunning()) {
+            commands.add(() -> {
+                model.eraseChar();
+            });
+        }
     }
 }

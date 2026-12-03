@@ -2,6 +2,7 @@ package fr.ubordeaux.ao.keyboardadventure.model;
 
 import fr.ubordeaux.ao.keyboardadventure.model.enemy.Enemy;
 import fr.ubordeaux.ao.keyboardadventure.model.enemy.EnemyBuilder;
+import fr.ubordeaux.ao.keyboardadventure.utils.DonjonType;
 import fr.ubordeaux.ao.keyboardadventure.utils.EnemyInfo;
 
 import java.util.ArrayList;
@@ -76,20 +77,17 @@ public class Model implements Subject {
     }
 
     public void startDonjon(DonjonType type) {
-        Donjon donjonToStart;
+
         switch (type) {
-            case NORMAL -> donjonToStart = makeNormalDonjon();
-            case FIRE -> donjonToStart = makeFireDonjon();
-            case SNOW -> donjonToStart = makeNormalDonjon();
-            case JUNGLE -> donjonToStart = makeNormalDonjon();
+            case NORMAL -> donjon = makeNormalDonjon();
+            case FIRE -> donjon = makeFireDonjon();
+            case SNOW -> donjon = makeNormalDonjon();
+            case JUNGLE -> donjon = makeNormalDonjon();
             default -> throw new IllegalArgumentException("Invalid DonjonType type");
         }
-        startDonjon(donjonToStart);
-    }
 
-    public void startDonjon(Donjon donjon) {
-        this.donjon = donjon;
-        donjon.run(this.player);
+        notifyStartDonjonObservers(type, player.getHealth());
+        donjon.run(player);
     }
 
     public void submitWord() {
@@ -129,9 +127,9 @@ public class Model implements Subject {
     }
 
     @Override
-    public void notifyStartDonjonObservers(int playerHealth) {
+    public void notifyStartDonjonObservers(DonjonType type, int playerHealth) {
         for(Observer o : observers) {
-            o.updateStartDonjon(playerHealth);
+            o.updateStartDonjon(type, playerHealth);
         }
     }
 

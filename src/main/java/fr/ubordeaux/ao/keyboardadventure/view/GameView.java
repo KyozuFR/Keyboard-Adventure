@@ -1,5 +1,6 @@
 package fr.ubordeaux.ao.keyboardadventure.view;
 
+import fr.ubordeaux.ao.keyboardadventure.utils.DonjonType;
 import fr.ubordeaux.ao.keyboardadventure.model.Observer;
 import fr.ubordeaux.ao.keyboardadventure.utils.EnemyInfo;
 import fr.ubordeaux.ao.mazing.Scene;
@@ -33,14 +34,16 @@ public class GameView extends View implements Observer {
     private PlayerEntity player;
     private final List<EnemyEntity> enemies;
     private final BitSet enemyPositions;
+    private boolean running;
 
 
     // Constructors :
     public GameView() {
+        this.running = false;
         this.scene = new Scene(WINDOW_WIDTH, WINDOW_HEIGHT, SCENE_SIZE, SCENE_SIZE);
         scene.setDebug(DEBUG);
         getPanel().setLayout(null);
-        setDecor(IsometricSprites.STONE, IsometricSprites.BARREL);
+        paintDonjon(DonjonType.NORMAL);
 
         // Player :
         scene.startAnimation(24);
@@ -54,7 +57,24 @@ public class GameView extends View implements Observer {
 
 
     // Methods :
-    private void setDecor(Sprite floor, Sprite object) {
+    @Override
+    public boolean isRunning() {
+        return running;
+    }
+
+    private void paintDonjon(DonjonType type) {
+        scene.clearRenderables();
+        switch (type) {
+            case NORMAL -> paintDecor(IsometricSprites.STONE, IsometricSprites.BARREL);
+            case FIRE -> paintDecor(IsometricSprites.STONE, IsometricSprites.CHAIR);
+            case SNOW -> paintDecor(IsometricSprites.STONE, IsometricSprites.CHEST_CLOSED);
+            case JUNGLE -> paintDecor(IsometricSprites.DIRT, IsometricSprites.WOODEN_PILE);
+            default -> throw new IllegalArgumentException("Invalid DonjonType");
+        }
+    }
+
+
+    private void paintDecor(Sprite floor, Sprite object) {
         for(int x = 0; x < SCENE_SIZE; x++) {
             for(int y = 0; y < SCENE_SIZE; y++) {
                 scene.addRenderable(new FloorTile(floor, Orientation.NORTH, x, y, 0));
@@ -129,15 +149,16 @@ public class GameView extends View implements Observer {
 
             scene.addRenderable(entity);
             enemies.add(entity);
-
             entity.moveAnimated(0, -6);
         }
     }
 
     @Override
     public void updateStartBattle(List<EnemyInfo> enemyInfos) {
+        running = false;
         cleanEntity();
         addEnemies(enemyInfos);
+        running = true;
     }
 
     @Override
@@ -160,7 +181,8 @@ public class GameView extends View implements Observer {
     }
 
     @Override
-    public void updateStartDonjon(int playerHealth) {
+    public void updateStartDonjon(DonjonType type, int playerHealth) {
+        paintDonjon(type);
         this.player = new PlayerEntity(playerHealth);
         scene.addRenderable(player);
     }
