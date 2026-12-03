@@ -1,7 +1,8 @@
 package fr.ubordeaux.ao.keyboardadventure.utils;
 
-import fr.ubordeaux.ao.mazing.Scene;
-
+/**
+ * Contains all information on enemy that the view must have to work.
+ */
 public class EnemyInfo {
 
     // Properties :

@@ -3,9 +3,10 @@ package fr.ubordeaux.ao.keyboardadventure.view;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * Represents a label of our view.
+ */
 public class Label extends JLabel {
-
-    // Properties :
 
     // Constructors :
     public Label(String text, int fontsize) {
@@ -19,6 +20,4 @@ public class Label extends JLabel {
     public Label() {
         this("", 21);
     }
-
-    // Methods :
 }

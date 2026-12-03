@@ -2,6 +2,9 @@ package fr.ubordeaux.ao.keyboardadventure.view;
 
 import fr.ubordeaux.ao.mazing.view.sprite.AnimatedSprites;
 
+/**
+ * Represents a projectile of our view.
+ */
 public class ProjectileEntity extends EnemyEntity {
 
     // Constructors :

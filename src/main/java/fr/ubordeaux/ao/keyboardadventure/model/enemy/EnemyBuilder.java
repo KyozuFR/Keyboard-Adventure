@@ -1,6 +1,9 @@
 package fr.ubordeaux.ao.keyboardadventure.model.enemy;
 
 
+/**
+ * Implementation of the design pattern builder to create easily a decorated enemy.
+ */
 public class EnemyBuilder {
 
     // Properties :

@@ -2,6 +2,9 @@ package fr.ubordeaux.ao.keyboardadventure.model;
 
 import fr.ubordeaux.ao.keyboardadventure.model.debuff.Debuff;
 
+/**
+ * Represents an entity of the game.
+ */
 public interface Entity {
 
     /**

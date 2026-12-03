@@ -2,6 +2,9 @@ package fr.ubordeaux.ao.keyboardadventure.model;
 
 import fr.ubordeaux.ao.keyboardadventure.model.debuff.Debuff;
 
+/**
+ * First abstract implementation of Entity to factorize code.
+ */
 public abstract class EntityConcrete implements Entity {
 
     // Properties :

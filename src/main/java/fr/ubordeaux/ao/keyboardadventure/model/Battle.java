@@ -6,6 +6,9 @@ import fr.ubordeaux.ao.keyboardadventure.utils.EnemyInfo;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Represents a battle between the player and enemies.
+ */
 public class Battle {
 
     // Constants :

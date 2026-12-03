@@ -3,6 +3,9 @@ package fr.ubordeaux.ao.keyboardadventure.controller;
 import fr.ubordeaux.ao.keyboardadventure.model.Model;
 import fr.ubordeaux.ao.keyboardadventure.view.View;
 
+/**
+ * Represents the controller of our MVC structure.
+ */
 public class Controller {
 
     // Properties :
@@ -18,6 +21,10 @@ public class Controller {
     }
 
     // Methods :
+
+    /**
+     * Add a command to make the player submit the word.
+     */
     public void submitWord() {
         if(view.isRunning()) {
             commands.add(() -> {
@@ -26,6 +33,10 @@ public class Controller {
         }
     }
 
+    /**
+     * Add a command to make the player type a character.
+     * @param c the character to be typed.
+     */
     public void typeChar(char c) {
         if(view.isRunning()) {
             commands.add(() -> {
@@ -34,6 +45,9 @@ public class Controller {
         }
     }
 
+    /**
+     * Add a command to make the player erase the last character of the word.
+     */
     public void eraseChar() {
         if(view.isRunning()) {
             commands.add(() -> {

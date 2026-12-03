@@ -62,6 +62,10 @@ public class GameView extends View implements Observer {
         return running;
     }
 
+    /**
+     * Set scene to the donjon.
+     * @param type the type of the donjon to be painted.
+     */
     private void paintDonjon(DonjonType type) {
         scene.clearRenderables();
         switch (type) {
@@ -74,6 +78,11 @@ public class GameView extends View implements Observer {
     }
 
 
+    /**
+     * Draw floor and decor on the scene.
+     * @param floor floor of the scene.
+     * @param object objects of the scene at static position.
+     */
     private void paintDecor(Sprite floor, Sprite object) {
         for(int x = 0; x < SCENE_SIZE; x++) {
             for(int y = 0; y < SCENE_SIZE; y++) {
@@ -104,6 +113,9 @@ public class GameView extends View implements Observer {
         // TODO
     }
 
+    /**
+     * Remove all enemy entities of the scene.
+     */
     private void cleanEntity() {
 
         // Remove all renderable on the scene
@@ -118,12 +130,20 @@ public class GameView extends View implements Observer {
         enemyPositions.clear();
     }
 
+    /**
+     * Compute position of the next enemies.
+     * @return the next free position of the grid.
+     */
     private Point computePosition() {
         int i = enemyPositions.nextClearBit(OFFSET_ENEMY_X);
         enemyPositions.set(i);
         return new Point(i, OFFSET_ENEMY_Y);
     }
 
+    /**
+     * Add enemies on the scene.
+     * @param enemyInfos information of enemies to be added.
+     */
     private void addEnemies(List<EnemyInfo> enemyInfos) {
 
         for(EnemyInfo info : enemyInfos) {

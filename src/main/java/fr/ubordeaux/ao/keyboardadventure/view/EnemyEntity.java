@@ -1,13 +1,12 @@
 package fr.ubordeaux.ao.keyboardadventure.view;
 
-import fr.ubordeaux.ao.mazing.view.Orientation;
-import fr.ubordeaux.ao.mazing.view.Point;
-import fr.ubordeaux.ao.mazing.view.entity.AnimatedEntity;
-import fr.ubordeaux.ao.mazing.view.sprite.AnimatedOrientedSprite;
 import fr.ubordeaux.ao.mazing.view.sprite.AnimatedSprites;
 
 import java.awt.*;
 
+/**
+ * Represent an enemy of our view.
+ */
 public class EnemyEntity extends GameEntity {
 
     // Constants :
@@ -37,6 +36,7 @@ public class EnemyEntity extends GameEntity {
 
 
     // Methods :
+    @Override
     public int getHealthbarY() {
         return HEALTHBAR_Y;
     }

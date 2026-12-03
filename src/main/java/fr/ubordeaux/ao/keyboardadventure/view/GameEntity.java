@@ -6,6 +6,9 @@ import fr.ubordeaux.ao.mazing.view.sprite.AnimatedOrientedSprite;
 
 import java.awt.*;
 
+/**
+ * Represent an entity of our view.
+ */
 public class GameEntity extends AnimatedEntity {
 
     // Constants :
@@ -59,6 +62,11 @@ public class GameEntity extends AnimatedEntity {
         g.drawString(word,x,y );
     }
 
+
+    /**
+     * Compute the health bar y offset.
+     * @return y offset
+     */
     public int getHealthbarY() {
         return 0;
     }
@@ -67,6 +75,10 @@ public class GameEntity extends AnimatedEntity {
         this.word = word;
     }
 
+
+    /**
+     * Compute health proportion of the entity.
+     */
     public double getHealthPart() {
         return (double)health / (double)maxHealth;
     }
@@ -75,8 +87,12 @@ public class GameEntity extends AnimatedEntity {
         this.health = health;
     }
 
+    /**
+     * Move entity with an animation
+     * @param deltaX
+     * @param deltaY
+     */
     public void moveAnimated(double deltaX, double deltaY) {
-
         double offsetX = deltaX / MOVE_NB_FRAME;
         double offsetY = deltaY / MOVE_NB_FRAME;
 

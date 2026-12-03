@@ -5,6 +5,9 @@ import fr.ubordeaux.ao.keyboardadventure.model.Entity;
 import fr.ubordeaux.ao.keyboardadventure.model.debuff.Debuff;
 import fr.ubordeaux.ao.keyboardadventure.utils.EnemyType;
 
+/**
+ * Implementation of the design pattern decorator for enemy.
+ */
 public abstract class EnemyDecorator implements Enemy {
 
     // Properties :

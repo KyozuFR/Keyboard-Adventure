@@ -6,6 +6,9 @@ import fr.ubordeaux.ao.mazing.view.sprite.AnimatedSprites;
 
 import java.awt.*;
 
+/**
+ * Represents the player of our view.
+ */
 public class PlayerEntity extends GameEntity {
 
     // Constants :
@@ -23,6 +26,7 @@ public class PlayerEntity extends GameEntity {
     }
 
     // Methods :
+    @Override
     public int getHealthbarY() {
         return HEALTHBAR_Y;
     }

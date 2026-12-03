@@ -4,15 +4,33 @@ import fr.ubordeaux.ao.keyboardadventure.model.Battle;
 import fr.ubordeaux.ao.keyboardadventure.model.Entity;
 import fr.ubordeaux.ao.keyboardadventure.utils.EnemyType;
 
+/**
+ * Represents an enemy of the game.
+ */
 public interface Enemy extends Entity {
 
+    /**
+     * Set another word for the enemy.
+     */
     void generateWord();
 
+    /**
+     * Get the word of the enemy.
+     */
     String getWord();
 
+    /**
+     * Get the battle linked to this enemy.
+     */
     Battle getBattle();
 
+    /**
+     * Set battle linked to this enemy.
+     */
     void setBattle(Battle battle);
 
+    /**
+     * Get the type of the enemy.
+     */
     EnemyType getType();
 }

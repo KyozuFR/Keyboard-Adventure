@@ -1,5 +1,8 @@
 package fr.ubordeaux.ao.keyboardadventure.model;
 
+/**
+ * Represents the player of the game.
+ */
 public class Player extends EntityConcrete {
 
     // Properties :

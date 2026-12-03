@@ -8,6 +8,9 @@ import fr.ubordeaux.ao.keyboardadventure.utils.EnemyInfo;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Represents the model of our MVC structure.
+ */
 public class Model implements Subject {
 
     // Properties:
@@ -169,9 +172,9 @@ public class Model implements Subject {
     }
 
     @Override
-    public void notifyEnemyHitObservers(int i, int newHealth, String newWord) {
+    public void notifyEnemyHitObservers(int index, int newHealth, String newWord) {
         for(Observer o : observers) {
-            o.updateEnemyHit(i, newHealth, newWord);
+            o.updateEnemyHit(index, newHealth, newWord);
         }
     }
 

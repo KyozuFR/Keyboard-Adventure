@@ -4,6 +4,9 @@ import fr.ubordeaux.ao.keyboardadventure.model.debuff.FireDebuff;
 import fr.ubordeaux.ao.keyboardadventure.model.Entity;
 import fr.ubordeaux.ao.keyboardadventure.utils.EnemyType;
 
+/**
+ * Represents a projectile.
+ */
 public class Projectile extends ConcreteEnemy {
 
     // Constants :

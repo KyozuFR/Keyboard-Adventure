@@ -6,6 +6,9 @@ import fr.ubordeaux.ao.keyboardadventure.utils.EnemyInfo;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Represents a donjon of the game. It is a sequence of battle.
+ */
 public class Donjon {
 
     // Properties :
