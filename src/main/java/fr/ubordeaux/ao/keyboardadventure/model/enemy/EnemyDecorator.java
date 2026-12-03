@@ -2,6 +2,7 @@ package fr.ubordeaux.ao.keyboardadventure.model.enemy;
 
 import fr.ubordeaux.ao.keyboardadventure.model.Battle;
 import fr.ubordeaux.ao.keyboardadventure.model.Entity;
+import fr.ubordeaux.ao.keyboardadventure.model.attackStrategy.AttackStrategy;
 import fr.ubordeaux.ao.keyboardadventure.model.debuff.Debuff;
 
 abstract class EnemyDecorator implements Enemy {
@@ -68,5 +69,10 @@ abstract class EnemyDecorator implements Enemy {
     @Override
     public void generateWord(){
         enemyDecorator.generateWord();
+    }
+
+    @Override
+    public void changeAttackStrategy(AttackStrategy attackStrategy){
+        enemyDecorator.changeAttackStrategy(attackStrategy);
     }
 }

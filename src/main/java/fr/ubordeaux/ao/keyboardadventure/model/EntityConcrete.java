@@ -1,5 +1,7 @@
 package fr.ubordeaux.ao.keyboardadventure.model;
 
+import fr.ubordeaux.ao.keyboardadventure.model.attackStrategy.AttackStrategy;
+import fr.ubordeaux.ao.keyboardadventure.model.attackStrategy.BaseAttackStrategy;
 import fr.ubordeaux.ao.keyboardadventure.model.debuff.Debuff;
 
 public abstract class EntityConcrete implements Entity {
@@ -10,17 +12,20 @@ public abstract class EntityConcrete implements Entity {
     private int attack;
     private  boolean isAlive = true;
     private AttackStrategy attackStrategy;
-    private boolean isFroozen = false;
 
     // Constructor :
     public EntityConcrete(int health, int attack ) {
-        this.attackStrategy = new BaseAttackStrategy();
+        this.attackStrategy = new BaseAttackStrategy(this);
         this.health = health;
         this.maxHealth = health;
         this.attack = attack;
     }
 
     // Methods :
+    @Override 
+    public void changeAttackStrategy(AttackStrategy attackStrategy){
+        this.attackStrategy = attackStrategy;
+    }
 
     @Override
     public void addDebuff(Debuff debuff){
@@ -38,11 +43,6 @@ public abstract class EntityConcrete implements Entity {
         if(health <= 0) {
             die();
         }
-    }
-
-    @Override
-    public void freeze(){
-        isFroozen = true;
     }
 
     @Override

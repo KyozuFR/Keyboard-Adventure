@@ -19,7 +19,7 @@ public class EnemyBuilder {
     }
 
     public EnemyBuilder dummyEnemy() {
-        this.enemy = new DummyEnemyDecorator(enemy);
+        this.enemy = new ReverseEnemyDecorator(enemy);
         return this;
     }
 
