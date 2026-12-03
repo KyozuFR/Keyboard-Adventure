@@ -33,4 +33,9 @@ public interface Enemy extends Entity {
      * Get the type of the enemy.
      */
     EnemyType getType();
+
+    /**
+     * Set the word of the enemy
+     */
+    void setWord(String newWord);
 }

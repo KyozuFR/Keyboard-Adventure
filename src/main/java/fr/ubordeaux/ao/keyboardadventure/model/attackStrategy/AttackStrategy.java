@@ -5,5 +5,5 @@ import fr.ubordeaux.ao.keyboardadventure.model.Entity;
 public interface AttackStrategy {
     void attack(Entity entity,int damage);
 
-    Entity getOwner();
+    void resetStrategy();
 }

@@ -19,7 +19,11 @@ public class EnemyBuilder {
         return new EnemyBuilder(new ConcreteEnemy());
     }
 
-    public EnemyBuilder dummyEnemy() {
+    public static EnemyBuilder bossEnemy(){
+        return new EnemyBuilder(new ConcreteEnemy(10, 2));
+    }
+
+    public EnemyBuilder reverseEnemy() {
         this.enemy = new ReverseEnemyDecorator(enemy);
         return this;
     }
@@ -30,6 +34,11 @@ public class EnemyBuilder {
         return this;
     }
 
+    public EnemyBuilder iceEnemy(){
+        this.enemy = new IceEnemyDecorator(enemy);
+        return this;
+    }
+    
     public Enemy build(){
         return enemy;
     }

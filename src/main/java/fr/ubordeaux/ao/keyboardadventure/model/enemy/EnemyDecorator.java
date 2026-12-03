@@ -79,9 +79,14 @@ public abstract class EnemyDecorator implements Enemy {
     public void changeAttackStrategy(AttackStrategy attackStrategy){
         enemyDecorator.changeAttackStrategy(attackStrategy);
     }
-    
+
     @Override 
     public EnemyType getType() {
         return enemyDecorator.getType();
+    }
+
+    @Override
+    public  void  setWord(String newWord){
+        enemyDecorator.setWord(newWord);
     }
 }

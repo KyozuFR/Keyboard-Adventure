@@ -29,8 +29,14 @@ public class Model implements Subject {
 
         List<Battle> battles = new ArrayList<>();
 
-        // First battle : 2 enemies
+        //Test battle : 1 reverse enemy and 1 ice enemy
         List<Enemy> enemies = new ArrayList<>();
+        enemies.add(EnemyBuilder.baseEnemy().reverseEnemy().build());
+        enemies.add(EnemyBuilder.baseEnemy().iceEnemy().build());
+        battles.add(new Battle(this, enemies));
+
+        // First battle : 2 enemies
+        enemies = new ArrayList<>();
         for(int i = 0; i < 2; i++) {
             EnemyBuilder builder = EnemyBuilder.baseEnemy();
             enemies.add(builder.build());
@@ -56,6 +62,8 @@ public class Model implements Subject {
     private Donjon makeFireDonjon() {
 
         List<Battle> battles = new ArrayList<>();
+
+
 
         // First battle : 1 enemy normal and 1 fire enemy
         List<Enemy> enemies = new ArrayList<>();

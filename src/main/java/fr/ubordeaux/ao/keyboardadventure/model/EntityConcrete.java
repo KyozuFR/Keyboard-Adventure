@@ -37,6 +37,7 @@ public abstract class EntityConcrete implements Entity {
 
     @Override
     public void attack(Entity entity) {
+        System.out.println(this.getClass().toString() + attackStrategy.getClass().toString());
         attackStrategy.attack(entity,attack);
     }
 

@@ -12,14 +12,9 @@ public class BaseAttackStrategy implements AttackStrategy {
     public void attack(Entity entity,int damage) {
         entity.hurt(damage);
     }
-
-    @Override 
-    public Entity getOwner(){
-        return this.owner;
+    
+    @Override
+    public void resetStrategy(){
+        this.owner.changeAttackStrategy(new BaseAttackStrategy(owner));
     }
-
-
-
-    
-    
 }

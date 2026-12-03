@@ -13,13 +13,9 @@ public class FireEnemyDecorator extends EnemyDecorator{
         Builder = EnemyBuilder.baseEnemy();
     }
 
-    @Override
-    public String getWord() {
-        return super.getWord();
-    }
-
     @Override 
     public void attack(Entity entity){
+        System.out.println("caca feu");
       getBattle().addEnemy(new Projectile());
     }
 

@@ -52,6 +52,11 @@ public class ConcreteEnemy extends EntityConcrete implements Enemy {
     }
 
     @Override
+    public void setWord(String newWord){
+        this.word = newWord;
+    }
+
+    @Override
     public void setBattle(Battle battle){
         this.battle = battle;
     }
