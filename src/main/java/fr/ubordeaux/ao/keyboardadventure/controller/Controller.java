@@ -3,6 +3,9 @@ package fr.ubordeaux.ao.keyboardadventure.controller;
 import fr.ubordeaux.ao.keyboardadventure.model.Model;
 import fr.ubordeaux.ao.keyboardadventure.view.View;
 
+/**
+ * Represents the controller of our MVC structure.
+ */
 public class Controller {
 
     // Properties :
@@ -18,25 +21,38 @@ public class Controller {
     }
 
     // Methods :
+
+    /**
+     * Add a command to make the player submit the word.
+     */
     public void submitWord() {
-        commands.add(() -> {
-            model.submitWord();
-        });
+        if(view.isRunning()) {
+            commands.add(() -> {
+                model.submitWord();
+            });
+        }
     }
 
+    /**
+     * Add a command to make the player type a character.
+     * @param c the character to be typed.
+     */
     public void typeChar(char c) {
-        commands.add(() -> {
-            model.typeChar(c);
-        });
+        if(view.isRunning()) {
+            commands.add(() -> {
+                model.typeChar(c);
+            });
+        }
     }
 
+    /**
+     * Add a command to make the player erase the last character of the word.
+     */
     public void eraseChar() {
-        commands.add(() -> {
-            model.eraseChar();
-        });
-    }
-
-    public void executeAll() {
-        commands.executeAll();
+        if(view.isRunning()) {
+            commands.add(() -> {
+                model.eraseChar();
+            });
+        }
     }
 }

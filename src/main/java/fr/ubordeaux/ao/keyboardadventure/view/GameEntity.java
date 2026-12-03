@@ -3,10 +3,12 @@ package fr.ubordeaux.ao.keyboardadventure.view;
 import fr.ubordeaux.ao.mazing.view.Orientation;
 import fr.ubordeaux.ao.mazing.view.entity.AnimatedEntity;
 import fr.ubordeaux.ao.mazing.view.sprite.AnimatedOrientedSprite;
-import fr.ubordeaux.ao.mazing.view.sprite.AnimatedSprites;
 
 import java.awt.*;
 
+/**
+ * Represent an entity of our view.
+ */
 public class GameEntity extends AnimatedEntity {
 
     // Constants :
@@ -22,6 +24,7 @@ public class GameEntity extends AnimatedEntity {
     protected int HEALTHBAR_X = 90;
     private static final int HEALTHBAR_W = 70;
     private static final int HEALTHBAR_H = 15;
+    private static final int MOVE_NB_FRAME = 24;
 
     // Properties :
     private String word;
@@ -59,6 +62,11 @@ public class GameEntity extends AnimatedEntity {
         g.drawString(word,x,y );
     }
 
+
+    /**
+     * Compute the health bar y offset.
+     * @return y offset
+     */
     public int getHealthbarY() {
         return 0;
     }
@@ -67,6 +75,10 @@ public class GameEntity extends AnimatedEntity {
         this.word = word;
     }
 
+
+    /**
+     * Compute health proportion of the entity.
+     */
     public double getHealthPart() {
         return (double)health / (double)maxHealth;
     }
@@ -75,4 +87,18 @@ public class GameEntity extends AnimatedEntity {
         this.health = health;
     }
 
+    /**
+     * Move entity with an animation
+     * @param deltaX
+     * @param deltaY
+     */
+    public void moveAnimated(double deltaX, double deltaY) {
+        double offsetX = deltaX / MOVE_NB_FRAME;
+        double offsetY = deltaY / MOVE_NB_FRAME;
+
+        for(int j = 0; j < MOVE_NB_FRAME; j++) {
+            moveInDirection(offsetX, offsetY);
+            View.sleep(50);
+        }
+    }
 }

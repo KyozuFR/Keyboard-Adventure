@@ -4,6 +4,9 @@ import fr.ubordeaux.ao.keyboardadventure.model.debuff.Debuff;
 
 import java.util.List;
 
+/**
+ * Represents the player of the game.
+ */
 public class Player extends EntityConcrete {
 
     // Properties :
@@ -23,16 +26,18 @@ public class Player extends EntityConcrete {
         // System.out.println("current life: " + this.health);
     }
     // Methods :
-    public void writeChar(char c){
-        if(isFroozen) {
-            isFroozen = false;
-            return;
-        }
-        currentWord += c;
+
+    /**
+     * Make the player write a character.
+     * @param ch the character to be written.
+     */
+    public void writeChar(char ch) {
+        currentWord += ch;
     }
 
-
-
+    /**
+     * Erase the last character of the current word.
+     */
     public void eraseChar() {
         if(currentWord == null || currentWord.isEmpty()) {
             return;
@@ -40,12 +45,20 @@ public class Player extends EntityConcrete {
         currentWord = currentWord.substring(0, currentWord.length()-1);
     }
 
+    /**
+     * Get the word of the player and reset it.
+     * @return the current word of the player.
+     */
     public String submitWord() {
         String result = currentWord;
         currentWord = "";
         return result;
     }
 
+    /**
+     * Get the word of the player.
+     * @return the word of the player.
+     */
     public String getCurrentWord(){
         return currentWord;
     }

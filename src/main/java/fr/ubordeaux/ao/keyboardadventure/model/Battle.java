@@ -1,23 +1,32 @@
 package fr.ubordeaux.ao.keyboardadventure.model;
 
 import fr.ubordeaux.ao.keyboardadventure.model.enemy.Enemy;
+import fr.ubordeaux.ao.keyboardadventure.utils.EnemyInfo;
 
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Represents a battle between the player and enemies.
+ */
 public class Battle {
 
-    // Properties :
+    // Constants :
     private static final long PERIOD = 7; // Attack delay in s
+
+    // Properties :
+    private Subject subject;
     private Player player;
     private List<Enemy> enemies;
-    private List<Enemy> projectlist = new ArrayList<Enemy>();
+    private List<Enemy> enemiesWaitingRoom = new ArrayList<>();
     private long clock;
     private long prevDateTime;
     private boolean action;
 
+
     // Constructor :
-    public Battle(List<Enemy> enemies) {
+    public Battle(Subject subject, List<Enemy> enemies) {
+        this.subject = subject;
         this.enemies = enemies;
         this.clock = 0;
         this.prevDateTime = System.currentTimeMillis();
@@ -25,6 +34,11 @@ public class Battle {
     }
 
     // Methods :
+
+    /**
+     * Run the battle
+     * @param player the player of the battle
+     */
     public void run(Player player) {
         this.player = player;
         start();
@@ -33,9 +47,13 @@ public class Battle {
         }
     }
 
-    public void start() {
+    /**
+     * Reset all battle properties. Must be call before each run.
+     */
+    private void start() {
         // Restore enemies health
         for(Enemy enemy : enemies) {
+            enemy.setBattle(this);
             enemy.reset();
         }
 
@@ -44,10 +62,15 @@ public class Battle {
         prevDateTime = System.currentTimeMillis();
     }
 
+    /**
+     * Compute if battle is over
+     * @return true if battle is over
+     */
     public boolean isOver() {
 
         // Condition de défaite (le joueur est vaincu)
         if(!player.isAlive()) {
+            System.out.println("Défaite du joueur !");
             return true;
         }
 
@@ -61,39 +84,58 @@ public class Battle {
         return count == enemies.size();
     }
 
-    public void enemiesAttack() {
+    /**
+     * Awake all enemies wich are waiting to be added.
+     */
+    private void enemiesAwake() {
+        enemies.addAll(enemiesWaitingRoom);
+        enemiesWaitingRoom.clear();
+    }
+
+    /**
+     * Make all enemies attack the player.
+     */
+    private void enemiesAttack() {
         for (int i = 0; i < enemies.size(); i++) {
             Enemy enemy = enemies.get(i);
             if(enemy.isAlive()) {
                 enemy.attack(player);
-                Model.notifyEnemyAttackObservers(i, player.getHealth());
+                subject.notifyEnemyAttackObservers(i, player.getHealth());
             }
         }
+        enemiesAwake();
     }
 
+    /**
+     * Submit the word of player to attack enemies.
+     */
     public void playerSubmit() {
         action = true;
         String word = player.submitWord();
+
         for(int i = 0; i < enemies.size(); i++) {
 
             Enemy enemy = enemies.get(i);
             if(enemy.isAlive() && word.compareTo(enemy.getWord()) == 0) {
-                player.attack((Entity)enemy);
-                Model.notifyPlayerAttackObservers();
+                player.attack(enemy);
+                subject.notifyPlayerAttackObservers();
 
                 if(!enemy.isAlive()) {
-                    Model.notifyEnemyDeathObservers(i);
+                    subject.notifyEnemyDeathObservers(i);
                 }
                 else {
                     enemy.generateWord();
-                    Model.notifyEnemyHitObservers(i, ((Entity) enemy).getHealth(), enemy.getWord());
+                    subject.notifyEnemyHitObservers(i, enemy.getHealth(), enemy.getWord());
                 }
             }
         }
         action = false;
     }
 
-    public void processClock() {
+    /**
+     * Process timer of enemies for the battle.
+     */
+    private void processClock() {
         long currentDateTime = System.currentTimeMillis();
         clock += currentDateTime - prevDateTime;
         prevDateTime = currentDateTime;
@@ -104,22 +146,24 @@ public class Battle {
         }
     }
 
-    public int countEnemy() {
-        return enemies.size();
-    }
-
+    /**
+     * Get enemies of the battle.
+     * @return a list of enemies
+     */
     public List<Enemy> getEnemies() {
         return enemies;
     }
 
+    /**
+     * Add an enemy in the battle.
+     * @param enemy the enemy to be added.
+     */
     public void addEnemy(Enemy enemy) {
         enemy.setBattle(this);
-        this.enemies.add(enemy);
-    }
+        enemiesWaitingRoom.add(enemy);
 
-    public void addProjectile(Enemy enemy){
-        projectlist.add(enemy);
-        enemy.setBattle(this);
-        enemy.attack(player);
+        // Notify view
+        EnemyInfo info = new EnemyInfo(enemy.getHealth(), enemy.getWord(), enemy.getType());
+        subject.notifyAddEnemiesObservers(List.of(info));
     }
 }

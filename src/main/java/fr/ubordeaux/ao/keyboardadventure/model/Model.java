@@ -1,52 +1,105 @@
 package fr.ubordeaux.ao.keyboardadventure.model;
 
-import fr.ubordeaux.ao.keyboardadventure.model.enemy.ConcreteEnemy;
 import fr.ubordeaux.ao.keyboardadventure.model.enemy.Enemy;
 import fr.ubordeaux.ao.keyboardadventure.model.enemy.EnemyBuilder;
+import fr.ubordeaux.ao.keyboardadventure.utils.DonjonType;
+import fr.ubordeaux.ao.keyboardadventure.utils.EnemyInfo;
 
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Represents the model of our MVC structure.
+ */
 public class Model implements Subject {
 
     // Properties:
     private Donjon donjon;
-    private Player player;
-    private static List<Observer> observers;
+    private final Player player;
+    private final List<Observer> observers;
 
     // Constructors :
     public Model() {
-        Model.observers = new ArrayList<>();
+        this.observers = new ArrayList<>();
+        this.player = new Player(15, 1);
     }
 
     // Methods :
-    public void debugDonjon() {
-        player = new Player(10,1);
-        List<Enemy> enemies = new ArrayList<>();
-
-        EnemyBuilder builder = EnemyBuilder.baseEnemy();
-        enemies.add(builder.build());
-        builder = EnemyBuilder.baseEnemy();
-        enemies.add(builder.build());
+    private Donjon makeNormalDonjon() {
 
         List<Battle> battles = new ArrayList<>();
-        battles.add(new Battle(enemies));
 
+        // First battle : 2 enemies
+        List<Enemy> enemies = new ArrayList<>();
+        for(int i = 0; i < 2; i++) {
+            EnemyBuilder builder = EnemyBuilder.baseEnemy();
+            enemies.add(builder.build());
+        }
+        battles.add(new Battle(this, enemies));
+
+        // Second battle : 4 enemies
         enemies = new ArrayList<>();
-        builder = EnemyBuilder.baseEnemy().dummyEnemy();
-        enemies.add(builder.build());
-        battles.add(new Battle(enemies));
+        for(int i = 0; i < 4; i++) {
+            EnemyBuilder builder = EnemyBuilder.baseEnemy();
+            enemies.add(builder.build());
+        }
+        battles.add(new Battle(this, enemies));
 
-        Donjon donjon = new Donjon(battles);
+        // Final battle : 1 boss
+        enemies = new ArrayList<>();
+        enemies.add(EnemyBuilder.baseEnemy().build());
+        battles.add(new Battle(this, enemies));
 
-        startDonjon(player, donjon);
+        return new Donjon(this, battles);
     }
 
-    public void startDonjon(Player player, Donjon donjon) {
-        this.donjon = donjon;
+    private Donjon makeFireDonjon() {
+
+        List<Battle> battles = new ArrayList<>();
+
+        // First battle : 1 enemy normal and 1 fire enemy
+        List<Enemy> enemies = new ArrayList<>();
+        enemies.add(EnemyBuilder.baseEnemy().build());
+        enemies.add(EnemyBuilder.baseEnemy().fireEnemy().build());
+        battles.add(new Battle(this, enemies));
+
+        // Second battle : 3 enemies + 1 normal enemy
+        enemies = new ArrayList<>();
+        enemies.add(EnemyBuilder.baseEnemy().build());
+        enemies.add(EnemyBuilder.baseEnemy().fireEnemy().build());
+        enemies.add(EnemyBuilder.baseEnemy().fireEnemy().build());
+        enemies.add(EnemyBuilder.baseEnemy().fireEnemy().build());
+        battles.add(new Battle(this, enemies));
+
+        // Final battle : 1 fire boss
+        enemies = new ArrayList<>();
+        enemies.add(EnemyBuilder.baseEnemy().fireEnemy().build());
+        battles.add(new Battle(this, enemies));
+
+        return new Donjon(this, battles);
+    }
+
+    /**
+     * Start a donjon
+     * @param type The type of the donjon to be start
+     */
+    public void startDonjon(DonjonType type) {
+
+        switch (type) {
+            case NORMAL -> donjon = makeNormalDonjon();
+            case FIRE -> donjon = makeFireDonjon();
+            case SNOW -> donjon = makeNormalDonjon();
+            case JUNGLE -> donjon = makeNormalDonjon();
+            default -> throw new IllegalArgumentException("Invalid DonjonType type");
+        }
+
+        notifyStartDonjonObservers(type, player.getHealth());
         donjon.run(player);
     }
 
+    /**
+     * Make player of the donjon submit word.
+     */
     public void submitWord() {
         if(!donjon.isOver()) {
             donjon.getCurrentBattle().playerSubmit();
@@ -54,13 +107,20 @@ public class Model implements Subject {
         }
     }
 
-    public void typeChar(char c) {
+    /**
+     * Make player type a character.
+     * @param ch the character typed.
+     */
+    public void typeChar(char ch) {
         if(!donjon.isOver()) {
-            player.writeChar(c);
+            player.writeChar(ch);
             notifyWordObservers();
         }
     }
 
+    /**
+     * Make player erase the last character.
+     */
     public void eraseChar() {
         player.eraseChar();
         notifyWordObservers();
@@ -76,51 +136,66 @@ public class Model implements Subject {
         observers.remove(o);
     }
 
-    public static void notifyStartBattleObservers(List<Integer> healthList, List<String> labels) {
+    @Override
+    public void notifyStartBattleObservers(List<EnemyInfo> enemyInfos) {
         for(Observer o : observers) {
-            o.updateStartBattle(healthList, labels);
+            o.updateStartBattle(enemyInfos);
         }
     }
 
-    public static void notifyStartDonjonObservers(int playerHealth) {
+    @Override
+    public void notifyStartDonjonObservers(DonjonType type, int playerHealth) {
         for(Observer o : observers) {
-            o.updateStartDonjon(playerHealth);
+            o.updateStartDonjon(type, playerHealth);
         }
     }
 
-    public static void notifyEndDonjonObservers() {
+    @Override
+    public void notifyEndDonjonObservers() {
         for(Observer o : observers) {
             o.updateEndDonjon();
         }
     }
 
-    public static void notifyEnemyAttackObservers(int index, int newHealth) {
+    @Override
+    public void notifyEnemyAttackObservers(int index, int newHealth) {
         for(Observer o : observers) {
             o.updateEnemyAttack(index, newHealth);
         }
     }
 
-    public static void notifyEnemyDeathObservers(int index) {
+    @Override
+    public void notifyEnemyDeathObservers(int index) {
         for(Observer o : observers) {
             o.updateEnemyDeath(index);
         }
     }
 
-    public static void notifyEnemyHitObservers(int i, int newHealth, String newWord) {
+    @Override
+    public void notifyEnemyHitObservers(int index, int newHealth, String newWord) {
         for(Observer o : observers) {
-            o.updateEnemyHit(i, newHealth, newWord);
+            o.updateEnemyHit(index, newHealth, newWord);
         }
     }
 
+    @Override
     public void notifyWordObservers() {
         for(Observer o : observers) {
             o.updateWord(player.getCurrentWord());
         }
     }
 
-    public static void notifyPlayerAttackObservers() {
+    @Override
+    public void notifyPlayerAttackObservers() {
         for(Observer o : observers) {
             o.updatePlayerAttack();
+        }
+    }
+
+    @Override
+    public void notifyAddEnemiesObservers(List<EnemyInfo> enemyInfos) {
+        for(Observer o : observers) {
+            o.updateAddEnemies(enemyInfos);
         }
     }
 

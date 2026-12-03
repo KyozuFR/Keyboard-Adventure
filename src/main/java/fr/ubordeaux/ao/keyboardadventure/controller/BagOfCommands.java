@@ -3,6 +3,9 @@ package fr.ubordeaux.ao.keyboardadventure.controller;
 import java.util.LinkedList;
 import java.util.Queue;
 
+/**
+ * Represents a runnable bag of commands. To execute sequentially our commands.
+ */
 public enum BagOfCommands implements Runnable {
 
     INSTANCE;

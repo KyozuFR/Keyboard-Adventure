@@ -3,6 +3,10 @@ package fr.ubordeaux.ao.keyboardadventure.controller;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
+/**
+ * Represents our keyboard controller to add commands according to the key that
+ * the user press.
+ */
 public class KeyboardController extends KeyAdapter{
 
     // Properties :

@@ -4,6 +4,9 @@ import fr.ubordeaux.ao.keyboardadventure.model.attackStrategy.AttackStrategy;
 import fr.ubordeaux.ao.keyboardadventure.model.attackStrategy.BaseAttackStrategy;
 import fr.ubordeaux.ao.keyboardadventure.model.debuff.Debuff;
 
+/**
+ * First abstract implementation of Entity to factorize code.
+ */
 public abstract class EntityConcrete implements Entity {
 
     // Properties :
@@ -57,7 +60,7 @@ public abstract class EntityConcrete implements Entity {
     }
 
     @Override
-    public void die(){
+    public void die() {
         isAlive = false;
     }
 

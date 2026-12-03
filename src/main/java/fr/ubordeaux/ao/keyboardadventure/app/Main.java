@@ -1,28 +1,14 @@
 package fr.ubordeaux.ao.keyboardadventure.app;
-import fr.ubordeaux.ao.keyboardadventure.model.Battle;
-import fr.ubordeaux.ao.keyboardadventure.model.Donjon;
-import fr.ubordeaux.ao.keyboardadventure.model.Player;
-import fr.ubordeaux.ao.keyboardadventure.model.enemy.Enemy;
-import fr.ubordeaux.ao.keyboardadventure.model.enemy.EnemyBuilder;
-
 
 import javax.swing.SwingUtilities;
-
-
-import java.util.Arrays;
-import java.util.List;
 
 import fr.ubordeaux.ao.keyboardadventure.controller.BagOfCommands;
 import fr.ubordeaux.ao.keyboardadventure.controller.Controller;
 import fr.ubordeaux.ao.keyboardadventure.controller.KeyboardController;
+import fr.ubordeaux.ao.keyboardadventure.utils.DonjonType;
 import fr.ubordeaux.ao.keyboardadventure.model.Model;
 import fr.ubordeaux.ao.keyboardadventure.view.GameView;
 
-import javax.swing.*;
-
-/**
- * Exemple minimal : un sol en pierre et un personnage animé.
- */
 public final class Main {
 
     public static void main(String[] args) {
@@ -41,7 +27,9 @@ public final class Main {
         model.addObserver(view);
 
         // Thread Model
-        Thread thread = new Thread(model::debugDonjon);
+        Thread thread = new Thread(() -> {
+            model.startDonjon(DonjonType.NORMAL);
+        });
         thread.start();
 
         // Thread Controller
