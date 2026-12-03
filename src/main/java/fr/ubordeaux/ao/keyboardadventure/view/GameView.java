@@ -112,9 +112,18 @@ public class GameView extends View implements Observer {
             Point pos = computePosition();
 
             switch (info.getType()) {
+                case NORMAL -> entity = new EnemyEntity(info.getHealth(), pos.x(), pos.y(), 0);
                 case FIREBALL -> entity = new ProjectileEntity(pos.x(), pos.y(), 0);
                 case FIRE -> entity = new EnemyEntity(info.getHealth(), pos.x(), pos.y(), 0, new Color(255, 0, 0, 100));
-                default -> entity = new EnemyEntity(info.getHealth(), pos.x(), pos.y(), 0);
+                case SNOW -> entity = new EnemyEntity(info.getHealth(), pos.x(), pos.y(), 0, new Color(0, 255, 255, 100));
+                case JUNGLE -> entity = new EnemyEntity(info.getHealth(), pos.x(), pos.y(), 0, new Color(0, 255, 0, 100));
+
+                case BOSS -> {
+                    entity = new EnemyEntity(info.getHealth(), pos.x(), pos.y(), 0);
+                    entity.setScale(2);
+                }
+
+                default -> throw new IllegalArgumentException("Invalid type");
             }
             entity.updateWord(info.getWord());
 

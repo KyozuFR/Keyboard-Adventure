@@ -5,6 +5,7 @@ import javax.swing.SwingUtilities;
 import fr.ubordeaux.ao.keyboardadventure.controller.BagOfCommands;
 import fr.ubordeaux.ao.keyboardadventure.controller.Controller;
 import fr.ubordeaux.ao.keyboardadventure.controller.KeyboardController;
+import fr.ubordeaux.ao.keyboardadventure.model.DonjonType;
 import fr.ubordeaux.ao.keyboardadventure.model.Model;
 import fr.ubordeaux.ao.keyboardadventure.view.GameView;
 
@@ -28,7 +29,9 @@ public final class Main {
         model.addObserver(view);
 
         // Thread Model
-        Thread thread = new Thread(model::debugDonjon);
+        Thread thread = new Thread(() -> {
+            model.startDonjon(DonjonType.NORMAL);
+        });
         thread.start();
 
         // Thread Controller
