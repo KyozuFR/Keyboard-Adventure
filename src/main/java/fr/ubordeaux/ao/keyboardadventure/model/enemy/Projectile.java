@@ -16,7 +16,7 @@ public class Projectile extends ConcreteEnemy {
 
     // Constructors :
     public Projectile() {
-        super(1, DAMAGE);
+        super(1, DAMAGE, EnemyType.FIREBALL);
     }
 
     // Methods :

@@ -9,7 +9,6 @@ public class IceEnemyDecorator extends EnemyDecorator{
 
     public IceEnemyDecorator(Enemy enemyDecorator) {
         super(enemyDecorator);
-        System.out.println("ice");
     }
 
     @Override 
@@ -18,7 +17,11 @@ public class IceEnemyDecorator extends EnemyDecorator{
     }
 
     @Override
-    public EnemyType getType(){
+    public EnemyType getType() {
+        EnemyType type = super.getType();
+        if(type == EnemyType.BOSS) {
+            return type;
+        }
         return EnemyType.SNOW;
     }
 }

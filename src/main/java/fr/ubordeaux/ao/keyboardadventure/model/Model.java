@@ -29,23 +29,17 @@ public class Model implements Subject {
 
         List<Battle> battles = new ArrayList<>();
 
-        //Test battle : 1 reverse enemy and 1 ice enemy
-        List<Enemy> enemies = new ArrayList<>();
-        enemies.add(EnemyBuilder.baseEnemy().reverseEnemy().build());
-        enemies.add(EnemyBuilder.baseEnemy().iceEnemy().build());
-        battles.add(new Battle(this, enemies));
-
         // First battle : 2 enemies
-        enemies = new ArrayList<>();
+        List<Enemy> enemies = new ArrayList<>();
         for(int i = 0; i < 2; i++) {
             EnemyBuilder builder = EnemyBuilder.baseEnemy();
             enemies.add(builder.build());
         }
         battles.add(new Battle(this, enemies));
 
-        // Second battle : 4 enemies
+        // Second battle : 3 enemies
         enemies = new ArrayList<>();
-        for(int i = 0; i < 4; i++) {
+        for(int i = 0; i < 3; i++) {
             EnemyBuilder builder = EnemyBuilder.baseEnemy();
             enemies.add(builder.build());
         }
@@ -53,7 +47,7 @@ public class Model implements Subject {
 
         // Final battle : 1 boss
         enemies = new ArrayList<>();
-        enemies.add(EnemyBuilder.baseEnemy().build());
+        enemies.add(EnemyBuilder.bossEnemy().build());
         battles.add(new Battle(this, enemies));
 
         return new Donjon(this, battles);
@@ -63,25 +57,72 @@ public class Model implements Subject {
 
         List<Battle> battles = new ArrayList<>();
 
-
-
         // First battle : 1 enemy normal and 1 fire enemy
         List<Enemy> enemies = new ArrayList<>();
         enemies.add(EnemyBuilder.baseEnemy().build());
         enemies.add(EnemyBuilder.baseEnemy().fireEnemy().build());
         battles.add(new Battle(this, enemies));
 
-        // Second battle : 3 enemies + 1 normal enemy
+        // Second battle : 2 fire enemies + 1 normal enemy
         enemies = new ArrayList<>();
         enemies.add(EnemyBuilder.baseEnemy().build());
-        enemies.add(EnemyBuilder.baseEnemy().fireEnemy().build());
         enemies.add(EnemyBuilder.baseEnemy().fireEnemy().build());
         enemies.add(EnemyBuilder.baseEnemy().fireEnemy().build());
         battles.add(new Battle(this, enemies));
 
         // Final battle : 1 fire boss
         enemies = new ArrayList<>();
-        enemies.add(EnemyBuilder.baseEnemy().fireEnemy().build());
+        enemies.add(EnemyBuilder.bossEnemy().fireEnemy().build());
+        battles.add(new Battle(this, enemies));
+
+        return new Donjon(this, battles);
+    }
+
+    private Donjon makeSnowDonjon() {
+
+        List<Battle> battles = new ArrayList<>();
+
+        // First battle : 1 enemy normal and 1 ice enemy
+        List<Enemy> enemies = new ArrayList<>();
+        enemies.add(EnemyBuilder.baseEnemy().build());
+        enemies.add(EnemyBuilder.baseEnemy().iceEnemy().build());
+        battles.add(new Battle(this, enemies));
+
+        // Second battle : 1 fire + snow enemy + 1 snow enemies + 1 normal enemy
+        enemies = new ArrayList<>();
+        enemies.add(EnemyBuilder.baseEnemy().build());
+        enemies.add(EnemyBuilder.baseEnemy().fireEnemy().iceEnemy().build());
+        enemies.add(EnemyBuilder.baseEnemy().iceEnemy().build());
+        battles.add(new Battle(this, enemies));
+
+        // Final battle : 1 ice boss
+        enemies = new ArrayList<>();
+        enemies.add(EnemyBuilder.bossEnemy().iceEnemy().build());
+        battles.add(new Battle(this, enemies));
+
+        return new Donjon(this, battles);
+    }
+
+    private Donjon makeJungleDonjon() {
+
+        List<Battle> battles = new ArrayList<>();
+
+        // First battle : 1 ici enemy and 1 jungle enemy
+        List<Enemy> enemies = new ArrayList<>();
+        enemies.add(EnemyBuilder.baseEnemy().iceEnemy().build());
+        enemies.add(EnemyBuilder.baseEnemy().reverseEnemy().build());
+        battles.add(new Battle(this, enemies));
+
+        // Second battle : 1 jungle fire enemy + 1 jungle enemy + 1 normal enemy
+        enemies = new ArrayList<>();
+        enemies.add(EnemyBuilder.baseEnemy().build());
+        enemies.add(EnemyBuilder.baseEnemy().reverseEnemy().fireEnemy().build());
+        enemies.add(EnemyBuilder.baseEnemy().reverseEnemy().build());
+        battles.add(new Battle(this, enemies));
+
+        // Final battle : 1 jungle boss
+        enemies = new ArrayList<>();
+        enemies.add(EnemyBuilder.bossEnemy().reverseEnemy().build());
         battles.add(new Battle(this, enemies));
 
         return new Donjon(this, battles);
@@ -96,8 +137,8 @@ public class Model implements Subject {
         switch (type) {
             case NORMAL -> donjon = makeNormalDonjon();
             case FIRE -> donjon = makeFireDonjon();
-            case SNOW -> donjon = makeNormalDonjon();
-            case JUNGLE -> donjon = makeNormalDonjon();
+            case SNOW -> donjon = makeSnowDonjon();
+            case JUNGLE -> donjon = makeJungleDonjon();
             default -> throw new IllegalArgumentException("Invalid DonjonType type");
         }
 

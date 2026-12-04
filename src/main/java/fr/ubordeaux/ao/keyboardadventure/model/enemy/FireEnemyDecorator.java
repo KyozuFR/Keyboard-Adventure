@@ -14,13 +14,16 @@ public class FireEnemyDecorator extends EnemyDecorator{
     }
 
     @Override 
-    public void attack(Entity entity){
-        System.out.println("caca feu");
-      getBattle().addEnemy(new Projectile());
+    public void attack(Entity entity) {
+        getBattle().addEnemy(new Projectile());
     }
 
     @Override
     public EnemyType getType() {
+        EnemyType type = super.getType();
+        if(type == EnemyType.BOSS) {
+            return type;
+        }
         return EnemyType.FIRE;
     }
 }

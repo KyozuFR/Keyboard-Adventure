@@ -16,17 +16,20 @@ public class ConcreteEnemy extends EntityConcrete implements Enemy {
     // Properties :
     private String word;
     private Battle battle;
+    private EnemyType type;
     private static List<String> lignes = null;
 
     // Constructors :
     public ConcreteEnemy(){
         super(2, 1);
+        this.type = EnemyType.NORMAL;
         generateWord();
 
     }
 
-    public ConcreteEnemy(int HP,int damage){
+    public ConcreteEnemy(int HP,int damage, EnemyType type) {
         super(HP, damage);
+        this.type = type;
         generateWord();
     }
 
@@ -68,6 +71,6 @@ public class ConcreteEnemy extends EntityConcrete implements Enemy {
 
     @Override
     public EnemyType getType() {
-        return EnemyType.NORMAL;
+        return type;
     }
 }

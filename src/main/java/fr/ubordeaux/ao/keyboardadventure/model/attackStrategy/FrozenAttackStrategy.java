@@ -4,7 +4,8 @@ import fr.ubordeaux.ao.keyboardadventure.model.Entity;
 
 public class FrozenAttackStrategy extends BaseAttackStrategy{
 
-    private int FreezeCount = 2;
+    private int freezeCount = 2;
+
     public FrozenAttackStrategy(Entity owner){
         super(owner);
     }
@@ -13,8 +14,8 @@ public class FrozenAttackStrategy extends BaseAttackStrategy{
     public void attack(Entity entity,int damage){
         if(Math.random() < 0.5){
             System.out.println("cant attack");
-            FreezeCount--;
-            if(FreezeCount == 0){
+            freezeCount--;
+            if(freezeCount == 0){
                 System.out.println("reset strat");
                 resetStrategy();
             }
