@@ -28,7 +28,7 @@ public final class Main {
 
         // Thread Model
         Thread thread = new Thread(() -> {
-            model.startDonjon(DonjonType.FIRE);
+            model.startDonjon(DonjonType.NORMAL);
         });
         thread.start();
 

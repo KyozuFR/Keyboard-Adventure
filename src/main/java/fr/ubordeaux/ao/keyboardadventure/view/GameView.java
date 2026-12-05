@@ -23,7 +23,7 @@ public class GameView extends View implements Observer {
     private static final int WINDOW_HEIGHT = 1200;
     private static final int SCENE_SIZE = 10;
     private static final int ZOOM = 1;
-    private static final boolean DEBUG = true;
+    private static final boolean DEBUG = false;
     private static final String END_DONJON_LABEL = "Donjon terminé !";
     private static final String END_DONJON_BUTTON = "Retour au hub";
     private static final int OFFSET_ENEMY_X = 3;
@@ -77,7 +77,7 @@ public class GameView extends View implements Observer {
         scene.clearRenderables();
         switch (type) {
             case NORMAL -> paintDecor(IsometricSprites.STONE, IsometricSprites.BARREL);
-            case FIRE -> paintDecor(IsometricSprites.STONE, IsometricSprites.CHAIR);
+            case FIRE -> paintDecor(IsometricSprites.STONE, IsometricSprites.TABLE_ROUND_CHAIRS);
             case SNOW -> paintDecor(IsometricSprites.STONE, IsometricSprites.CHEST_CLOSED);
             case JUNGLE -> paintDecor(IsometricSprites.DIRT, IsometricSprites.WOODEN_PILE);
             default -> throw new IllegalArgumentException("Invalid DonjonType");
@@ -106,8 +106,11 @@ public class GameView extends View implements Observer {
         points.add(new Point(8, 5));
         points.add(new Point(9, 5));
 
+        Random random = new Random();
         for(Point p : points) {
-            scene.addRenderable(new FloorTile(object, Orientation.NORTH, p.x(), p.y(), 0));
+            // To have random orientation
+            int choice = random.nextInt(Orientation.values().length);
+            scene.addRenderable(new FloorTile(object, Orientation.values()[choice], p.x(), p.y(), 0));
         }
     }
 
