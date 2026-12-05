@@ -2,7 +2,9 @@ package fr.ubordeaux.ao.keyboardadventure.model.enemy;
 
 import fr.ubordeaux.ao.keyboardadventure.model.Battle;
 import fr.ubordeaux.ao.keyboardadventure.model.Entity;
-import fr.ubordeaux.ao.keyboardadventure.utils.EnemyType;
+import fr.ubordeaux.ao.keyboardadventure.util.EnemyType;
+
+import java.util.List;
 
 /**
  * Represents an enemy of the game.
@@ -32,7 +34,7 @@ public interface Enemy extends Entity {
     /**
      * Get the type of the enemy.
      */
-    EnemyType getType();
+    List<EnemyType> getTypes();
 
     /**
      * Set the word of the enemy

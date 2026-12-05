@@ -2,7 +2,7 @@ package fr.ubordeaux.ao.keyboardadventure.model.enemy;
 
 import fr.ubordeaux.ao.keyboardadventure.model.debuff.FireDebuff;
 import fr.ubordeaux.ao.keyboardadventure.model.Entity;
-import fr.ubordeaux.ao.keyboardadventure.utils.EnemyType;
+import fr.ubordeaux.ao.keyboardadventure.util.EnemyType;
 
 /**
  * Represents a projectile.
@@ -10,7 +10,6 @@ import fr.ubordeaux.ao.keyboardadventure.utils.EnemyType;
 public class Projectile extends ConcreteEnemy {
 
     // Constants :
-    static final long DELAY = 5000; //ms
     //stinky
     static final int DAMAGE = 1;
 
@@ -25,10 +24,5 @@ public class Projectile extends ConcreteEnemy {
         entity.hurt(DAMAGE);
         entity.addDebuff(new FireDebuff());
         die();
-    }
-
-    @Override
-    public EnemyType getType() {
-        return EnemyType.FIREBALL;
     }
 }

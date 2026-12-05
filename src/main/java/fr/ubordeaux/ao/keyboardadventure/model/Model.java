@@ -2,8 +2,8 @@ package fr.ubordeaux.ao.keyboardadventure.model;
 
 import fr.ubordeaux.ao.keyboardadventure.model.enemy.Enemy;
 import fr.ubordeaux.ao.keyboardadventure.model.enemy.EnemyBuilder;
-import fr.ubordeaux.ao.keyboardadventure.utils.DonjonType;
-import fr.ubordeaux.ao.keyboardadventure.utils.EnemyInfo;
+import fr.ubordeaux.ao.keyboardadventure.util.DonjonType;
+import fr.ubordeaux.ao.keyboardadventure.util.EnemyInfo;
 
 import java.util.ArrayList;
 import java.util.List;

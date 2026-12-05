@@ -1,4 +1,4 @@
-package fr.ubordeaux.ao.keyboardadventure.utils;
+package fr.ubordeaux.ao.keyboardadventure.util;
 
 public enum DonjonType {
     NORMAL,

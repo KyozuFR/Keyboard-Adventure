@@ -2,8 +2,9 @@ package fr.ubordeaux.ao.keyboardadventure.model.enemy;
 
 import fr.ubordeaux.ao.keyboardadventure.model.Entity;
 import fr.ubordeaux.ao.keyboardadventure.model.attackStrategy.FrozenAttackStrategy;
-import fr.ubordeaux.ao.keyboardadventure.model.debuff.Debuff;
-import fr.ubordeaux.ao.keyboardadventure.utils.EnemyType;
+import fr.ubordeaux.ao.keyboardadventure.util.EnemyType;
+
+import java.util.List;
 
 public class IceEnemyDecorator extends EnemyDecorator{
 
@@ -17,11 +18,9 @@ public class IceEnemyDecorator extends EnemyDecorator{
     }
 
     @Override
-    public EnemyType getType() {
-        EnemyType type = super.getType();
-        if(type == EnemyType.BOSS) {
-            return type;
-        }
-        return EnemyType.SNOW;
+    public List<EnemyType> getTypes() {
+        List<EnemyType> type = super.getTypes();
+        type.add(EnemyType.SNOW);
+        return type;
     }
 }

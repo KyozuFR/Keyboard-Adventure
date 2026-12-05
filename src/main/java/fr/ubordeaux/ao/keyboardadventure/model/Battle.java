@@ -1,7 +1,7 @@
 package fr.ubordeaux.ao.keyboardadventure.model;
 
 import fr.ubordeaux.ao.keyboardadventure.model.enemy.Enemy;
-import fr.ubordeaux.ao.keyboardadventure.utils.EnemyInfo;
+import fr.ubordeaux.ao.keyboardadventure.util.EnemyInfo;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -163,7 +163,7 @@ public class Battle {
         enemiesWaitingRoom.add(enemy);
 
         // Notify view
-        EnemyInfo info = new EnemyInfo(enemy.getHealth(), enemy.getWord(), enemy.getType());
+        EnemyInfo info = new EnemyInfo(enemy.getHealth(), enemy.getWord(), enemy.getTypes());
         subject.notifyAddEnemiesObservers(List.of(info));
     }
 }

@@ -1,5 +1,6 @@
 package fr.ubordeaux.ao.keyboardadventure.view;
 
+import javax.swing.*;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -16,4 +17,8 @@ public abstract class View {
     }
 
     public abstract boolean isRunning();
+
+    public JButton getHubButton() {
+        return null;
+    }
 }

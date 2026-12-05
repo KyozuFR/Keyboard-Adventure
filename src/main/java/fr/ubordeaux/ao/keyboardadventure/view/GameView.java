@@ -1,8 +1,9 @@
 package fr.ubordeaux.ao.keyboardadventure.view;
 
-import fr.ubordeaux.ao.keyboardadventure.utils.DonjonType;
+import fr.ubordeaux.ao.keyboardadventure.util.DonjonType;
 import fr.ubordeaux.ao.keyboardadventure.model.Observer;
-import fr.ubordeaux.ao.keyboardadventure.utils.EnemyInfo;
+import fr.ubordeaux.ao.keyboardadventure.util.EnemyInfo;
+import fr.ubordeaux.ao.keyboardadventure.util.EnemyType;
 import fr.ubordeaux.ao.mazing.Scene;
 import fr.ubordeaux.ao.mazing.view.Orientation;
 import fr.ubordeaux.ao.mazing.view.entity.FloorTile;
@@ -35,12 +36,18 @@ public class GameView extends View implements Observer {
     private final List<EnemyEntity> enemies;
     private final BitSet enemyPositions;
     private boolean running;
+    private final JButton hubButton;
 
 
     // Constructors :
     public GameView() {
+
         this.running = false;
         this.scene = new Scene(WINDOW_WIDTH, WINDOW_HEIGHT, SCENE_SIZE, SCENE_SIZE);
+
+        this.hubButton = new JButton(END_DONJON_BUTTON);
+        this.hubButton.setBounds((WINDOW_WIDTH - 500) / 2, 450, 500, 50);
+
         scene.setDebug(DEBUG);
         getPanel().setLayout(null);
         paintDonjon(DonjonType.NORMAL);
@@ -151,20 +158,38 @@ public class GameView extends View implements Observer {
             EnemyEntity entity;
             Point pos = computePosition();
 
-            switch (info.getType()) {
-                case NORMAL -> entity = new EnemyEntity(info.getHealth(), pos.x(), pos.y(), 0);
-                case FIREBALL -> entity = new ProjectileEntity(pos.x(), pos.y(), 0);
-                case FIRE -> entity = new EnemyEntity(info.getHealth(), pos.x(), pos.y(), 0, new Color(255, 0, 0, 100));
-                case SNOW -> entity = new EnemyEntity(info.getHealth(), pos.x(), pos.y(), 0, new Color(0, 255, 255, 100));
-                case JUNGLE -> entity = new EnemyEntity(info.getHealth(), pos.x(), pos.y(), 0, new Color(0, 255, 0, 100));
+            List<EnemyType> types = info.getType();
 
-                case BOSS -> {
-                    entity = new EnemyEntity(info.getHealth(), pos.x(), pos.y(), 0);
-                    entity.setScale(2);
-                }
-
-                default -> throw new IllegalArgumentException("Invalid type");
+            // Color gestion
+            Color color;
+            if(types.contains(EnemyType.FIRE)) {
+                color = new Color(255, 0, 0, 100);
             }
+            else if(types.contains(EnemyType.SNOW)) {
+                color = new Color(0, 255, 255, 100);
+            }
+            else if(types.contains(EnemyType.JUNGLE)) {
+                color = new Color(0, 255, 0, 100);
+            }
+            else {
+                color = new Color(0, 0, 0, 0);
+            }
+
+            // Scale gestion
+            int scale = 1;
+            if(types.contains(EnemyType.BOSS)) {
+                scale = 2;
+            }
+
+            // Entity initialization
+            if(types.contains(EnemyType.FIREBALL)) {
+                entity = new ProjectileEntity(pos.x(), pos.y(), 0);
+            }
+            else {
+                entity = new SpiderEntity(info.getHealth(), pos.x(), pos.y(), 0, color);
+                entity.setScale(scale);
+            }
+
             entity.updateWord(info.getWord());
 
             scene.addRenderable(entity);
@@ -223,9 +248,7 @@ public class GameView extends View implements Observer {
         panel.add(label);
 
         // Bouton return to hub:
-        JButton button = new JButton(END_DONJON_BUTTON);
-        button.setBounds((WINDOW_WIDTH - 500) / 2, 450, 500, 50);
-        panel.add(button);
+        panel.add(hubButton);
     }
 
     @Override
@@ -262,5 +285,10 @@ public class GameView extends View implements Observer {
     @Override
     public void updateAddEnemies(List<EnemyInfo> infos) {
         addEnemies(infos);
+    }
+
+    @Override
+    public JButton getHubButton() {
+        return hubButton;
     }
 }

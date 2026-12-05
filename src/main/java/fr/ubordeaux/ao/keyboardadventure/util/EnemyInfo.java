@@ -1,4 +1,6 @@
-package fr.ubordeaux.ao.keyboardadventure.utils;
+package fr.ubordeaux.ao.keyboardadventure.util;
+
+import java.util.List;
 
 /**
  * Contains all information on enemy that the view must have to work.
@@ -8,11 +10,11 @@ public class EnemyInfo {
     // Properties :
     private int health;
     private String word;
-    private EnemyType type;
+    private List<EnemyType> type;
 
 
     // Constructors :
-    public EnemyInfo(int health, String word, EnemyType type) {
+    public EnemyInfo(int health, String word, List<EnemyType> type) {
         this.health = health;
         this.word = word;
         this.type = type;
@@ -27,7 +29,7 @@ public class EnemyInfo {
         return word;
     }
 
-    public EnemyType getType() {
+    public List<EnemyType> getType() {
         return type;
     }
 }

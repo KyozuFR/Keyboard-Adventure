@@ -1,7 +1,7 @@
 package fr.ubordeaux.ao.keyboardadventure.model.enemy;
 
 
-import fr.ubordeaux.ao.keyboardadventure.utils.EnemyType;
+import fr.ubordeaux.ao.keyboardadventure.util.EnemyType;
 
 /**
  * Implementation of the design pattern builder to create easily a decorated enemy.
@@ -31,7 +31,6 @@ public class EnemyBuilder {
     }
 
     public EnemyBuilder fireEnemy(){
-        //voir pour battle
         this.enemy = new FireEnemyDecorator(enemy);
         return this;
     }
@@ -41,7 +40,7 @@ public class EnemyBuilder {
         return this;
     }
     
-    public Enemy build(){
+    public Enemy build() {
         return enemy;
     }
 }

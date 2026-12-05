@@ -1,39 +1,27 @@
 package fr.ubordeaux.ao.keyboardadventure.view;
 
+import fr.ubordeaux.ao.mazing.view.sprite.AnimatedOrientedSprite;
 import fr.ubordeaux.ao.mazing.view.sprite.AnimatedSprites;
+import fr.ubordeaux.ao.mazing.view.sprite.Sprite;
 
 import java.awt.*;
 
 /**
  * Represent an enemy of our view.
  */
-public class EnemyEntity extends GameEntity {
+public abstract class EnemyEntity extends GameEntity {
 
     // Constants :
     private final int HEALTHBAR_Y = -100;
-    private final int COLOR_X = 50;
-    private final int COLOR_Y = -80;
-    private final int COLOR_W = 150;
-    private final int COLOR_H = 80;
-
 
     // Properties :
     private Color color;
 
     // Constructors :
-    public EnemyEntity(int health, int xPosition, int yPosition, int zPosition, Color color) {
-        super(AnimatedSprites.SPIDER_WALK, health, xPosition, yPosition, zPosition);
+    public EnemyEntity(AnimatedOrientedSprite sprite, int health, int xPosition, int yPosition, int zPosition, Color color) {
+        super(sprite, health, xPosition, yPosition, zPosition);
         this.color = color;
     }
-
-    public EnemyEntity(int health, int xPosition, int yPosition, int zPosition) {
-        this(health, xPosition, yPosition, zPosition, new Color(0, 0, 0, 0));
-    }
-
-    public EnemyEntity(int health) {
-        this(health, 4, 5, 0);
-    }
-
 
     // Methods :
     @Override
@@ -41,26 +29,13 @@ public class EnemyEntity extends GameEntity {
         return HEALTHBAR_Y;
     }
 
-    public void setAttackAnimation() {
-        setSprite(AnimatedSprites.SPIDER_ATTACK);
+    public Color getColor() {
+        return color;
     }
 
-    public void setDeathAnimation() {
-        setSprite(AnimatedSprites.SPIDER_DEATH);
-    }
+    public abstract void setAttackAnimation();
 
-    public void setWalkAnimation() {
-        setSprite(AnimatedSprites.SPIDER_WALK);
-    }
+    public abstract void setDeathAnimation();
 
-    @Override
-    public void renderInScreen(Graphics2D g, int screenX, int screenY, int animationTick, int zoom) {
-        super.renderInScreen(g, screenX, screenY, animationTick, zoom);
-
-        if(color.getAlpha() <= 0) {
-            return;
-        }
-        g.setColor(color);
-        g.fillRect(screenX + COLOR_X, screenY + COLOR_Y, COLOR_W, COLOR_H);
-    }
+    public abstract void setWalkAnimation();
 }

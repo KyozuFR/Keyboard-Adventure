@@ -5,11 +5,12 @@ import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 
 import fr.ubordeaux.ao.keyboardadventure.model.Battle;
 import fr.ubordeaux.ao.keyboardadventure.model.EntityConcrete;
-import fr.ubordeaux.ao.keyboardadventure.utils.EnemyType;
+import fr.ubordeaux.ao.keyboardadventure.util.EnemyType;
 
 public class ConcreteEnemy extends EntityConcrete implements Enemy {
 
@@ -70,7 +71,9 @@ public class ConcreteEnemy extends EntityConcrete implements Enemy {
     }
 
     @Override
-    public EnemyType getType() {
-        return type;
+    public List<EnemyType> getTypes() {
+        List<EnemyType> types = new ArrayList<>();
+        types.add(type);
+        return types;
     }
 }

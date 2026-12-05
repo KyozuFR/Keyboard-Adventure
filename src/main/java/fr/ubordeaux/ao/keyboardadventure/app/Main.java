@@ -5,7 +5,7 @@ import javax.swing.SwingUtilities;
 import fr.ubordeaux.ao.keyboardadventure.controller.BagOfCommands;
 import fr.ubordeaux.ao.keyboardadventure.controller.Controller;
 import fr.ubordeaux.ao.keyboardadventure.controller.KeyboardController;
-import fr.ubordeaux.ao.keyboardadventure.utils.DonjonType;
+import fr.ubordeaux.ao.keyboardadventure.util.DonjonType;
 import fr.ubordeaux.ao.keyboardadventure.model.Model;
 import fr.ubordeaux.ao.keyboardadventure.view.GameView;
 
@@ -28,7 +28,7 @@ public final class Main {
 
         // Thread Model
         Thread thread = new Thread(() -> {
-            model.startDonjon(DonjonType.NORMAL);
+            model.startDonjon(DonjonType.FIRE);
         });
         thread.start();
 

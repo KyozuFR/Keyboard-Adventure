@@ -39,13 +39,11 @@ public class GameEntity extends AnimatedEntity {
         this.health = health;
     }
 
-    public GameEntity(AnimatedOrientedSprite sprite, int health) {
-        this(sprite, health, 4, 5, 0);
-    }
-
     // Methods :
     @Override
     public void renderInScreen(Graphics2D g, int screenX, int screenY, int animationTick, int zoom) {
+
+        // Sprite display
         super.renderInScreen(g, screenX, screenY, animationTick, zoom);
 
         // Healthbar

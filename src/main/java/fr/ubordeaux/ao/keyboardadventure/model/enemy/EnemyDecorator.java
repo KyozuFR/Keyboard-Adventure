@@ -4,7 +4,9 @@ import fr.ubordeaux.ao.keyboardadventure.model.Battle;
 import fr.ubordeaux.ao.keyboardadventure.model.Entity;
 import fr.ubordeaux.ao.keyboardadventure.model.attackStrategy.AttackStrategy;
 import fr.ubordeaux.ao.keyboardadventure.model.debuff.Debuff;
-import fr.ubordeaux.ao.keyboardadventure.utils.EnemyType;
+import fr.ubordeaux.ao.keyboardadventure.util.EnemyType;
+
+import java.util.List;
 
 /**
  * Implementation of the design pattern decorator for enemy.
@@ -81,12 +83,12 @@ public abstract class EnemyDecorator implements Enemy {
     }
 
     @Override 
-    public EnemyType getType() {
-        return enemyDecorator.getType();
+    public List<EnemyType> getTypes() {
+        return enemyDecorator.getTypes();
     }
 
     @Override
-    public  void  setWord(String newWord){
+    public void setWord(String newWord){
         enemyDecorator.setWord(newWord);
     }
 }

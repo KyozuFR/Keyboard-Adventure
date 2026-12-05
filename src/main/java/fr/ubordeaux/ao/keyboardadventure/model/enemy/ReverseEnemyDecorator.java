@@ -1,6 +1,8 @@
 package fr.ubordeaux.ao.keyboardadventure.model.enemy;
 
-import fr.ubordeaux.ao.keyboardadventure.utils.EnemyType;
+import fr.ubordeaux.ao.keyboardadventure.util.EnemyType;
+
+import java.util.List;
 
 public class ReverseEnemyDecorator extends EnemyDecorator {
 
@@ -22,11 +24,9 @@ public class ReverseEnemyDecorator extends EnemyDecorator {
     }
 
     @Override
-    public EnemyType getType() {
-        EnemyType type = super.getType();
-        if(type == EnemyType.BOSS) {
-            return type;
-        }
-        return EnemyType.JUNGLE;
+    public List<EnemyType> getTypes() {
+        List<EnemyType> type = super.getTypes();
+        type.add(EnemyType.JUNGLE);
+        return type;
     }
 }
