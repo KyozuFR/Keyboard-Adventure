@@ -9,6 +9,12 @@ import java.awt.*;
 public class Label extends JLabel {
 
     // Constructors :
+
+    /**
+     * Create a label.
+     * @param text the text of the label.
+     * @param fontsize the font size of the text.
+     */
     public Label(String text, int fontsize) {
         super(text);
         setOpaque(true);
@@ -17,6 +23,9 @@ public class Label extends JLabel {
         setFont(new Font("Calibri", Font.BOLD, fontsize));
     }
 
+    /**
+     * Create an empty label with the default font size.
+     */
     public Label() {
         this("", 21);
     }

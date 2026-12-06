@@ -17,6 +17,12 @@ public abstract class EntityConcrete implements Entity {
     private AttackStrategy attackStrategy;
 
     // Constructor :
+
+    /**
+     * Create an entity with the base attack strategy.
+     * @param health the initial and maximum health of the entity.
+     * @param attack the damage of the attacks of the entity.
+     */
     public EntityConcrete(int health, int attack ) {
         this.attackStrategy = new BaseAttackStrategy(this);
         this.health = health;
@@ -35,11 +41,19 @@ public abstract class EntityConcrete implements Entity {
         debuff.applyEffect(this);
     }
 
+    /**
+     * Attack another entity with the current attack strategy.
+     * @param entity the entity to be attacked.
+     */
     @Override
     public void attack(Entity entity) {
         attackStrategy.attack(entity,attack);
     }
 
+    /**
+     * Make entity take damage. The entity dies when it has no health left.
+     * @param damage the damage to be taken.
+     */
     @Override
     public void hurt(int damage) {
         health -= damage;
@@ -48,6 +62,9 @@ public abstract class EntityConcrete implements Entity {
         }
     }
 
+    /**
+     * Restore all the health of the entity and make it alive again.
+     */
     @Override
     public void reset() {
         health = maxHealth;

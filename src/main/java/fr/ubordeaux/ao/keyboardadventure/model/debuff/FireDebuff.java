@@ -5,6 +5,9 @@ import fr.ubordeaux.ao.keyboardadventure.model.Entity;
 import java.util.Timer;
 import java.util.TimerTask;
 
+/**
+ * Represents a burn, which hurts an entity some time after the attack.
+ */
 public class FireDebuff implements Debuff{
 
     // Constants :
@@ -13,6 +16,10 @@ public class FireDebuff implements Debuff{
     //ms
     private static final int DELAY = 1000;
 
+    /**
+     * Make an entity burn: after a delay, it takes damage several times.
+     * @param entity the entity which burns.
+     */
     @Override
     public void applyEffect(Entity entity){
         for(int i = NB_EFFECT; i>0; i--){

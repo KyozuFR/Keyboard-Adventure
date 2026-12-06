@@ -16,6 +16,7 @@ public interface Entity {
 
     /**
      * Make entity take damage
+     * @param damage the damage to be taken.
      */
     void hurt(int damage);
 
@@ -26,11 +27,13 @@ public interface Entity {
 
     /**
      * Get health of entity.
+     * @return the health of the entity.
      */
     int getHealth();
 
     /**
      * Compute if the entity is alive
+     * @return true if the entity is alive.
      */
     boolean isAlive();
 
@@ -41,8 +44,13 @@ public interface Entity {
 
     /**
      * Add a debuff to the entity
+     * @param debuff the debuff to be added.
      */
     void addDebuff(Debuff debuff);
 
+    /**
+     * Change the attack strategy of the entity.
+     * @param attackStrategy the new attack strategy of the entity.
+     */
     void changeAttackStrategy(AttackStrategy attackStrategy);
 }

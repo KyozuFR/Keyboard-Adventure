@@ -17,6 +17,11 @@ public abstract class EnemyDecorator implements Enemy {
     private final Enemy enemyDecorator;
 
     // Constructors :
+
+    /**
+     * Create a decorator.
+     * @param enemyDecorator the enemy to be decorated.
+     */
     public EnemyDecorator(Enemy enemyDecorator) {
         this.enemyDecorator = enemyDecorator;
     }

@@ -9,12 +9,23 @@ import fr.ubordeaux.ao.keyboardadventure.util.DonjonType;
 import fr.ubordeaux.ao.keyboardadventure.model.Model;
 import fr.ubordeaux.ao.keyboardadventure.view.GameView;
 
+/**
+ * Entry point of the game.
+ */
 public final class Main {
 
+    /**
+     * Launch the game in the Swing thread.
+     * @param args the command line arguments, not used.
+     */
     public static void main(String[] args) {
         SwingUtilities.invokeLater(Main::showScene);
     }
 
+    /**
+     * Create the model, the view and the controllers and link them together. Then start the hub
+     * and the thread which executes the commands.
+     */
     private static void showScene() {
 
         Model model = new Model();

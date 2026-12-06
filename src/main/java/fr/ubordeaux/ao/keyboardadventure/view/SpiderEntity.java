@@ -17,10 +17,26 @@ public class SpiderEntity extends EnemyEntity {
 
 
     // Constructors :
+
+    /**
+     * Create a spider with a color.
+     * @param health the initial and maximum health of the spider.
+     * @param xPosition the x position of the spider on the scene.
+     * @param yPosition the y position of the spider on the scene.
+     * @param zPosition the z position of the spider on the scene.
+     * @param color the color drawn over the spider.
+     */
     public SpiderEntity(int health, int xPosition, int yPosition, int zPosition, Color color) {
         super(AnimatedSprites.SPIDER_WALK, health, xPosition, yPosition, zPosition, color);
     }
 
+    /**
+     * Create a spider without color.
+     * @param health the initial and maximum health of the spider.
+     * @param xPosition the x position of the spider on the scene.
+     * @param yPosition the y position of the spider on the scene.
+     * @param zPosition the z position of the spider on the scene.
+     */
     public SpiderEntity(int health, int xPosition, int yPosition, int zPosition) {
         this(health, xPosition, yPosition, zPosition, new Color(0, 0, 0, 0));
     }
@@ -41,6 +57,14 @@ public class SpiderEntity extends EnemyEntity {
         setSprite(AnimatedSprites.SPIDER_WALK);
     }
 
+    /**
+     * Draw the spider with its color over it, unless this color is transparent.
+     * @param g the graphics to draw on.
+     * @param screenX the x position of the spider on the screen, in pixels.
+     * @param screenY the y position of the spider on the screen, in pixels.
+     * @param animationTick the current tick of the animation.
+     * @param zoom the zoom of the scene.
+     */
     @Override
     public void renderInScreen(Graphics2D g, int screenX, int screenY, int animationTick, int zoom) {
         super.renderInScreen(g, screenX, screenY, animationTick, zoom);

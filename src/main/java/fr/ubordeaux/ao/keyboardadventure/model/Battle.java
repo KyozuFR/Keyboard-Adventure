@@ -25,6 +25,12 @@ public class Battle {
 
 
     // Constructor :
+
+    /**
+     * Create a battle.
+     * @param subject the subject which notifies the observers of the battle.
+     * @param enemies the enemies of the battle, in a list that can be modified.
+     */
     public Battle(Subject subject, List<Enemy> enemies) {
         this.subject = subject;
         this.enemies = enemies;

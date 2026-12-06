@@ -12,6 +12,9 @@ import fr.ubordeaux.ao.keyboardadventure.model.Battle;
 import fr.ubordeaux.ao.keyboardadventure.model.EntityConcrete;
 import fr.ubordeaux.ao.keyboardadventure.util.EnemyType;
 
+/**
+ * Represents an enemy without any special capability. Decorators can add some.
+ */
 public class ConcreteEnemy extends EntityConcrete implements Enemy {
 
     // Properties :
@@ -21,6 +24,10 @@ public class ConcreteEnemy extends EntityConcrete implements Enemy {
     private static List<String> lignes = null;
 
     // Constructors :
+
+    /**
+     * Create a normal enemy with the default health and damage.
+     */
     public ConcreteEnemy(){
         super(2, 1);
         this.type = EnemyType.NORMAL;
@@ -28,6 +35,12 @@ public class ConcreteEnemy extends EntityConcrete implements Enemy {
 
     }
 
+    /**
+     * Create an enemy.
+     * @param HP the initial and maximum health of the enemy.
+     * @param damage the damage of the attacks of the enemy.
+     * @param type the type of the enemy.
+     */
     public ConcreteEnemy(int HP,int damage, EnemyType type) {
         super(HP, damage);
         this.type = type;
@@ -35,7 +48,12 @@ public class ConcreteEnemy extends EntityConcrete implements Enemy {
     }
 
     // Methods :
-    //get random word from JSON
+
+    /**
+     * Set another word for the enemy, chosen randomly in the dictionary file. The word is in lower
+     * case and has at most 10 characters.
+     * @throws UncheckedIOException if the dictionary file cannot be read.
+     */
     @Override
     public void generateWord() {
         if(lignes == null){
@@ -70,6 +88,10 @@ public class ConcreteEnemy extends EntityConcrete implements Enemy {
         return this.battle;
     }
 
+    /**
+     * Get the type of the enemy, in a new list that decorators can complete.
+     * @return a list which only contains the type of the enemy.
+     */
     @Override
     public List<EnemyType> getTypes() {
         List<EnemyType> types = new ArrayList<>();

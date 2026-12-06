@@ -15,6 +15,12 @@ public class Player extends EntityConcrete {
     private boolean isFroozen = false;
     
     // Constructor :
+
+    /**
+     * Create a player with an empty word.
+     * @param health the initial and maximum health of the player.
+     * @param Damage the damage of the attacks of the player.
+     */
     public Player(int health,int Damage) {
         super(health,Damage);
         this.currentWord = "";
@@ -56,6 +62,9 @@ public class Player extends EntityConcrete {
         return result;
     }
 
+    /**
+     * Reset the health, the word and the attack strategy of the player.
+     */
     @Override
     public void reset() {
         super.reset();

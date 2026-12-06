@@ -20,12 +20,21 @@ public class Model implements Subject {
     private volatile ModelState state;
 
     // Constructors :
+
+    /**
+     * Create a model with a new player and without observers.
+     */
     public Model() {
         this.observers = new ArrayList<>();
         this.player = new Player(15, 1);
     }
 
     // Methods :
+
+    /**
+     * Create the normal donjon: two battles with normal enemies, then a boss.
+     * @return the donjon created.
+     */
     private Donjon makeNormalDonjon() {
 
         List<Battle> battles = new ArrayList<>();
@@ -54,6 +63,10 @@ public class Model implements Subject {
         return new Donjon(this, battles);
     }
 
+    /**
+     * Create the fire donjon: two battles with fire enemies, then a fire boss.
+     * @return the donjon created.
+     */
     private Donjon makeFireDonjon() {
 
         List<Battle> battles = new ArrayList<>();
@@ -79,6 +92,10 @@ public class Model implements Subject {
         return new Donjon(this, battles);
     }
 
+    /**
+     * Create the snow donjon: two battles with ice enemies, then an ice boss.
+     * @return the donjon created.
+     */
     private Donjon makeSnowDonjon() {
 
         List<Battle> battles = new ArrayList<>();
@@ -104,6 +121,10 @@ public class Model implements Subject {
         return new Donjon(this, battles);
     }
 
+    /**
+     * Create the jungle donjon: two battles with jungle enemies, then a jungle boss.
+     * @return the donjon created.
+     */
     private Donjon makeJungleDonjon() {
 
         List<Battle> battles = new ArrayList<>();
@@ -129,6 +150,9 @@ public class Model implements Subject {
         return new Donjon(this, battles);
     }
 
+    /**
+     * Start the hub: reset the player and notify the observers with the names of the levels.
+     */
     public void startHub() {
         player.reset();
         state = new HubState(this, player);
@@ -185,6 +209,10 @@ public class Model implements Subject {
         notifyWordObservers();
     }
 
+    /**
+     * Start a donjon in a new thread, so that the current thread is not blocked.
+     * @param type the type of the donjon to be started.
+     */
     public void launchDonjon(DonjonType type) {
         new Thread(() -> startDonjon(type)).start();
     }

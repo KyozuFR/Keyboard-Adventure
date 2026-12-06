@@ -5,8 +5,14 @@ import fr.ubordeaux.ao.keyboardadventure.util.EnemyInfo;
 
 import java.util.List;
 
+/**
+ * Represents an observer, notified by a subject when the game changes (design pattern observer).
+ */
 public interface Observer {
 
+    /**
+     * Method to be called for a general update, without more information.
+     */
     void update();
 
     /**
@@ -66,5 +72,10 @@ public interface Observer {
      */
     void updateAddEnemies(List<EnemyInfo> infos);
 
+    /**
+     * Method to be called when you start the hub.
+     * @param level names of the levels of the hub.
+     * @param playerHealth initial health of the player.
+     */
     void updateStartHub(List<String> level, int playerHealth);
 }

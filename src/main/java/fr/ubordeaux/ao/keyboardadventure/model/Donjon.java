@@ -19,6 +19,12 @@ public class Donjon {
 
 
     // Constructor
+
+    /**
+     * Create a donjon.
+     * @param subject the subject which notifies the observers of the donjon.
+     * @param battles the battles of the donjon, in the order they are fought.
+     */
     public Donjon(Subject subject, List<Battle> battles) {
         this.subject = subject;
         this.battles = battles;
@@ -29,6 +35,7 @@ public class Donjon {
 
     /**
      * Prepare donjon to be run. Must be call before each run.
+     * @param player the player of the donjon
      */
     public void start(Player player) {
         this.player = player;

@@ -15,12 +15,15 @@ public class GameEntity extends AnimatedEntity {
     private static final Color LABEL_FOREGROUND = Color.WHITE;
     // private static final Color LABEL_BACKGROUND = Color.WHITE;
 
+    /** The x offset of the word, in pixels. */
     protected int LABEL_X = 60;
+    /** The y offset of the word, in pixels. */
     protected int LABEL_Y = 20;
 
     private static final Color HEALTHBAR_FOREGROUND = Color.GREEN;
     private static final Color HEALTHBAR_BACKGROUND = Color.RED;
 
+    /** The x offset of the health bar, in pixels. */
     protected int HEALTHBAR_X = 90;
     private static final int HEALTHBAR_W = 70;
     private static final int HEALTHBAR_H = 15;
@@ -33,6 +36,15 @@ public class GameEntity extends AnimatedEntity {
 
 
     // Constructors :
+
+    /**
+     * Create an entity.
+     * @param sprite the sprite of the entity.
+     * @param health the initial and maximum health of the entity.
+     * @param xPosition the x position of the entity on the scene.
+     * @param yPosition the y position of the entity on the scene.
+     * @param zPosition the z position of the entity on the scene.
+     */
     public GameEntity(AnimatedOrientedSprite sprite, int health, int xPosition, int yPosition, int zPosition) {
         super(sprite, Orientation.SOUTH, xPosition, yPosition, zPosition);
         this.maxHealth = health;
@@ -40,6 +52,15 @@ public class GameEntity extends AnimatedEntity {
     }
 
     // Methods :
+
+    /**
+     * Draw the entity with its health bar and its word.
+     * @param g the graphics to draw on.
+     * @param screenX the x position of the entity on the screen, in pixels.
+     * @param screenY the y position of the entity on the screen, in pixels.
+     * @param animationTick the current tick of the animation.
+     * @param zoom the zoom of the scene.
+     */
     @Override
     public void renderInScreen(Graphics2D g, int screenX, int screenY, int animationTick, int zoom) {
 
@@ -69,6 +90,10 @@ public class GameEntity extends AnimatedEntity {
         return 0;
     }
 
+    /**
+     * Update the word displayed with the entity.
+     * @param word the new word of the entity.
+     */
     public void updateWord(String word) {
         this.word = word;
     }
@@ -76,19 +101,24 @@ public class GameEntity extends AnimatedEntity {
 
     /**
      * Compute health proportion of the entity.
+     * @return the health of the entity divided by its maximum health.
      */
     public double getHealthPart() {
         return (double)health / (double)maxHealth;
     }
 
+    /**
+     * Update the health displayed with the entity.
+     * @param health the new health of the entity.
+     */
     public void updateHealth(int health) {
         this.health = health;
     }
 
     /**
      * Move entity with an animation
-     * @param deltaX
-     * @param deltaY
+     * @param deltaX the distance to move on the x axis.
+     * @param deltaY the distance to move on the y axis.
      */
     public void moveAnimated(double deltaX, double deltaY) {
         double offsetX = deltaX / MOVE_NB_FRAME;

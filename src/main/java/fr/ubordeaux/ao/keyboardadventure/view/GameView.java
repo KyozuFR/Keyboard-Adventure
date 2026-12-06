@@ -16,6 +16,9 @@ import java.awt.*;
 import java.util.*;
 import java.util.List;
 
+/**
+ * Represents the view of the game. It observes the model to display the hub and the donjons.
+ */
 public class GameView extends View implements Observer {
 
     // Constants :
@@ -43,6 +46,10 @@ public class GameView extends View implements Observer {
 
 
     // Constructors :
+
+    /**
+     * Create the view and show the window of the game.
+     */
     public GameView() {
 
         this.running = false;
@@ -119,6 +126,10 @@ public class GameView extends View implements Observer {
         }
     }
 
+    /**
+     * Get the panel of the scene.
+     * @return the panel of the scene.
+     */
     public JPanel getPanel() {
         return scene.getPanel();
     }
@@ -254,6 +265,12 @@ public class GameView extends View implements Observer {
         running = true;
     }
 
+    /**
+     * Add a label on the panel, centered horizontally.
+     * @param text the text of the label.
+     * @param fontSize the font size of the text.
+     * @param y the y position of the label, in pixels.
+     */
     private void addLabel(String text, int fontSize, int y) {
         Label label = new Label(text, fontSize);
         label.setHorizontalAlignment(SwingConstants.CENTER);
@@ -261,6 +278,10 @@ public class GameView extends View implements Observer {
         getPanel().add(label);
         labels.add(label);
     }
+
+    /**
+     * Remove all labels of the panel.
+     */
     private void clearLabels() {
         for (Label label : labels) {
             getPanel().remove(label);

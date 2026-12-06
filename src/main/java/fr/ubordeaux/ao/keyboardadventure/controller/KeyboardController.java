@@ -13,12 +13,23 @@ public class KeyboardController extends KeyAdapter{
     private Controller controller;
 
     // Constructors :
+
+    /**
+     * Create a keyboard controller.
+     * @param controller the controller to be called when a key is pressed.
+     */
     public KeyboardController(Controller controller) {
         super();
         this.controller = controller;
     }
 
     // Methods :
+
+    /**
+     * Call the controller according to the key: Enter submits the word, Backspace erases the last
+     * character and the other keys type their character.
+     * @param key the event of the key pressed.
+     */
     @Override
     public void keyPressed(KeyEvent key) {
         char c = key.getKeyChar();

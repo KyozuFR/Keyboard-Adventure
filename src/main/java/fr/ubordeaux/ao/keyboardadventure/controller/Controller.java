@@ -14,6 +14,12 @@ public class Controller {
     private BagOfCommands commands;
 
     // Constructors :
+
+    /**
+     * Create a controller which links a view and a model.
+     * @param view the view of the game.
+     * @param model the model of the game.
+     */
     public Controller(View view, Model model) {
         this.view = view;
         this.model = model;
