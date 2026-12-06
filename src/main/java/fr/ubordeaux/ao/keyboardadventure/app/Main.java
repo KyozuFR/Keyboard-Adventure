@@ -26,11 +26,7 @@ public final class Main {
         view.getPanel().setFocusable(true);
         model.addObserver(view);
 
-        // Thread Model
-        Thread thread = new Thread(() -> {
-            model.startDonjon(DonjonType.NORMAL);
-        });
-        thread.start();
+        model.startHub();
 
         // Thread Controller
         Thread thread_command = new Thread(BagOfCommands.INSTANCE);

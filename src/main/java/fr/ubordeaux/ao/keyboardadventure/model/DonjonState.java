@@ -12,7 +12,9 @@ public class DonjonState implements  ModelState{
 
     @Override
     public void submitWord() {
-        donjon.getCurrentBattle().playerSubmit();
+        if (!donjon.isOver()) {
+            donjon.getCurrentBattle().playerSubmit();
+        }
     }
 
     @Override

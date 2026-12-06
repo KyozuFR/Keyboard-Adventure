@@ -65,4 +65,6 @@ public interface Observer {
      * @param infos information of these enemies.
      */
     void updateAddEnemies(List<EnemyInfo> infos);
+
+    void updateStartHub(List<String> level, int playerHealth);
 }

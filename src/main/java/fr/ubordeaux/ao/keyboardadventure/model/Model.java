@@ -17,6 +17,7 @@ public class Model implements Subject {
     private Donjon donjon;
     private final Player player;
     private final List<Observer> observers;
+    private volatile ModelState state;
 
     // Constructors :
     public Model() {
@@ -128,6 +129,17 @@ public class Model implements Subject {
         return new Donjon(this, battles);
     }
 
+    public void startHub() {
+        player.reset();
+        state = new HubState(this, player);
+
+        List<String> levelNames = new ArrayList<>();
+        for (DonjonType type : DonjonType.values()) {
+            levelNames.add(type.getLevel());
+        }
+        notifyStartHubObservers(levelNames, player.getHealth());
+    }
+
     /**
      * Start a donjon
      * @param type The type of the donjon to be start
@@ -143,17 +155,17 @@ public class Model implements Subject {
         }
 
         notifyStartDonjonObservers(type, player.getHealth());
+        state = new DonjonState(donjon, player);
         donjon.run(player);
+        state = new EndDonjonState(this);
     }
 
     /**
      * Make player of the donjon submit word.
      */
     public void submitWord() {
-        if(!donjon.isOver()) {
-            donjon.getCurrentBattle().playerSubmit();
-            notifyWordObservers();
-        }
+        state.submitWord();
+        notifyWordObservers();
     }
 
     /**
@@ -161,18 +173,20 @@ public class Model implements Subject {
      * @param ch the character typed.
      */
     public void typeChar(char ch) {
-        if(!donjon.isOver()) {
-            player.writeChar(ch);
-            notifyWordObservers();
-        }
+        state.typeChar(ch);
+        notifyWordObservers();
     }
 
     /**
      * Make player erase the last character.
      */
     public void eraseChar() {
-        player.eraseChar();
+        state.eraseChar();
         notifyWordObservers();
+    }
+
+    public void launchDonjon(DonjonType type) {
+        new Thread(() -> startDonjon(type)).start();
     }
 
     @Override
@@ -252,6 +266,13 @@ public class Model implements Subject {
     public void notifyObservers() {
         for(Observer o : observers) {
             o.update();
+        }
+    }
+
+    @Override
+    public void notifyStartHubObservers(List<String> level, int playerHealth) {
+        for(Observer o : observers) {
+            o.updateStartHub(level, playerHealth);
         }
     }
 }
