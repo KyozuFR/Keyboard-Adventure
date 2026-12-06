@@ -70,4 +70,6 @@ public interface Subject {
      */
     void notifyAddEnemiesObservers(List<EnemyInfo> enemyInfos);
 
+    void notifyStartHubObservers(List<String> level, int playerHealth);
+
 }

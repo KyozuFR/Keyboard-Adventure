@@ -28,6 +28,8 @@ public class GameView extends View implements Observer {
     private static final String END_DONJON_BUTTON = "Retour au hub";
     private static final int OFFSET_ENEMY_X = 3;
     private static final int OFFSET_ENEMY_Y = 12;
+    private static final String HUB_TITLE = "Tape le nom d'un niveau :";
+    private static final String END_DONJON_HINT = "Entrée pour revenir au hub";
 
 
     // Properties :
@@ -37,6 +39,7 @@ public class GameView extends View implements Observer {
     private final BitSet enemyPositions;
     private boolean running;
     private final JButton hubButton;
+    private ArrayList<Label> labels;
 
 
     // Constructors :
@@ -60,6 +63,8 @@ public class GameView extends View implements Observer {
         // Enemies :
         this.enemies = new ArrayList<>();
         this.enemyPositions = new BitSet();
+
+        this.labels = new ArrayList<>();
     }
 
 
@@ -230,6 +235,8 @@ public class GameView extends View implements Observer {
 
     @Override
     public void updateStartDonjon(DonjonType type, int playerHealth) {
+        running = false;
+        clearLabels();
         paintDonjon(type);
         this.player = new PlayerEntity(playerHealth);
         scene.addRenderable(player);
@@ -242,17 +249,26 @@ public class GameView extends View implements Observer {
         scene.removeRenderable(this.player);
         cleanEntity();
 
-        // Display end menu
-        JPanel panel = getPanel();
-
-        // Label
-        Label label = new Label(END_DONJON_LABEL, 50);
-        label.setBounds((WINDOW_WIDTH - 500) / 2, 300, 500, 100);
-        panel.add(label);
-
-        // Bouton return to hub:
-        panel.add(hubButton);
+        addLabel(END_DONJON_LABEL, 50, 300);
+        addLabel(END_DONJON_HINT, 30, 420);
+        running = true;
     }
+
+    private void addLabel(String text, int fontSize, int y) {
+        Label label = new Label(text, fontSize);
+        label.setHorizontalAlignment(SwingConstants.CENTER);
+        label.setBounds((WINDOW_WIDTH - 700) / 2, y, 700, fontSize * 2);
+        getPanel().add(label);
+        labels.add(label);
+    }
+    private void clearLabels() {
+        for (Label label : labels) {
+            getPanel().remove(label);
+        }
+        labels.clear();
+        getPanel().repaint();
+    }
+
 
     @Override
     public void updateEnemyAttack(int index, int newHealth) {
@@ -288,6 +304,28 @@ public class GameView extends View implements Observer {
     @Override
     public void updateAddEnemies(List<EnemyInfo> infos) {
         addEnemies(infos);
+    }
+
+    @Override
+    public void updateStartHub(List<String> levelNames, int playerHealth) {
+        running = false;
+        cleanEntity();
+        clearLabels();
+        scene.clearRenderables();
+        paintDecor(IsometricSprites.PLANKS, IsometricSprites.BARRELS);
+
+        player = new PlayerEntity(playerHealth);
+        scene.addRenderable(player);
+
+
+        addLabel(HUB_TITLE, 40, 100);
+        int y = 200;
+        for (String name : levelNames) {
+            addLabel(name, 30, y);
+            y += 80;
+        }
+
+        running = true;
     }
 
     @Override

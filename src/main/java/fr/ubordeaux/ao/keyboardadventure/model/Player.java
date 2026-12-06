@@ -1,5 +1,6 @@
 package fr.ubordeaux.ao.keyboardadventure.model;
 
+import fr.ubordeaux.ao.keyboardadventure.model.attackStrategy.BaseAttackStrategy;
 import fr.ubordeaux.ao.keyboardadventure.model.debuff.Debuff;
 
 import java.util.List;
@@ -53,6 +54,13 @@ public class Player extends EntityConcrete {
         String result = currentWord;
         currentWord = "";
         return result;
+    }
+
+    @Override
+    public void reset() {
+        super.reset();
+        currentWord = "";
+        changeAttackStrategy(new BaseAttackStrategy(this));
     }
 
     /**
